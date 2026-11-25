@@ -696,10 +696,46 @@ class pwConfig
 		return 'url("data:image/svg+xml,' . rawurlencode($svg) . '")';
 	}
 
+	public const LEADLINE_FORMS  = ['off', 'straight', 'bent'];
+	public const LEADLINE_STYLES = ['solid', 'dashed', 'dotted', 'wavy'];
+
 	/**
-	 * The tagline's line (Project Wizard › Elements › Tagline): its attributes
-	 * for the tagline's element – the block's own form (default: the global
-	 * one), the global style, length, motion and glow. Only left-aligned
+	 * Form and style of the tagline's line from the time they were set for all
+	 * taglines (Project Wizard › Elements › Tagline): a tagline saved without
+	 * its own keeps them – in the panel's toolbar, too
+	 */
+	public static function taglineLeadlineBefore(): array
+	{
+		static $before = null;
+		if ($before !== null) return $before;
+		$overrides = self::projectOverride('elements')['global'] ?? [];
+		$form  = $overrides['tagline-leadline'] ?? null;
+		$style = $overrides['tagline-leadline-style'] ?? null;
+		return $before = [
+			'form'  => in_array($form, self::LEADLINE_FORMS, true) ? $form : 'off',
+			'style' => in_array($style, self::LEADLINE_STYLES, true) ? $style : 'solid',
+		];
+	}
+
+	/**
+	 * The tagline field's line settings (form, style, their options; what a
+	 * tagline saved before had) – for every block with a tagline
+	 */
+	public static function taglineLeadlineFields(array $fields, array $fieldOptions): array
+	{
+		return [
+			'leadline'             => $fields['leadline-tagline'] ?? 'off',
+			'leadlineOptions'      => $fieldOptions['tagline']['leadline'] ?? self::LEADLINE_FORMS,
+			'leadlinestyle'        => $fields['leadlinestyle-tagline'] ?? 'solid',
+			'leadlinestyleOptions' => $fieldOptions['tagline']['leadlinestyle'] ?? self::LEADLINE_STYLES,
+			'leadlineBefore'       => self::taglineLeadlineBefore(),
+		];
+	}
+
+	/**
+	 * The tagline's line: its attributes for the tagline's element – form and
+	 * style chosen per tagline (the block's start value in the Project Wizard),
+	 * length, motion and glow as set in Elements › Tagline. Only left-aligned
 	 * taglines; wavy only straight, flowing only a straight patterned line.
 	 */
 	public static function taglineLeadline(array $tagline): string
@@ -709,17 +745,17 @@ class pwConfig
 			$defaults  = self::readJson(dirname(__DIR__, 3) . '/config/elements.json')['tagline']['vars'] ?? [];
 			$overrides = self::projectOverride('elements')['global'] ?? [];
 			$global = [];
-			foreach (['tagline-leadline', 'tagline-leadline-style', 'tagline-leadline-reach', 'tagline-leadline-motion', 'tagline-leadline-glow'] as $name) {
+			foreach (['tagline-leadline-reach', 'tagline-leadline-motion', 'tagline-leadline-glow'] as $name) {
 				$allowed = $defaults[$name]['options'] ?? [];
 				$value   = $overrides[$name] ?? $defaults[$name]['value'] ?? null;
 				$global[$name] = in_array($value, $allowed, true) ? $value : ($defaults[$name]['value'] ?? null);
 			}
 		}
 		if (!in_array($tagline['align'] ?? 'left', ['left', '', null], true)) return '';
-		$own  = $tagline['leadline'] ?? 'default';
-		$form = in_array($own, ['off', 'straight', 'bent'], true) ? $own : $global['tagline-leadline'];
+		$before = self::taglineLeadlineBefore();
+		$form   = in_array($tagline['leadline'] ?? null, self::LEADLINE_FORMS, true) ? $tagline['leadline'] : $before['form'];
 		if (!in_array($form, ['straight', 'bent'], true)) return '';
-		$style  = $global['tagline-leadline-style'] ?? 'solid';
+		$style  = in_array($tagline['leadlinestyle'] ?? null, self::LEADLINE_STYLES, true) ? $tagline['leadlinestyle'] : $before['style'];
 		if ($style === 'wavy' && $form !== 'straight') $style = 'solid';
 		$motion = $global['tagline-leadline-motion'] ?? 'none';
 		if ($motion === 'flow' && ($form !== 'straight' || $style === 'solid')) $motion = 'none';

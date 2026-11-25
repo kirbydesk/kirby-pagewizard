@@ -79,6 +79,8 @@ section[data-block] :is([data-field="buttons"], [data-field="button"]:not([data-
 [data-field="tagline"][data-leadline] {
 	--pw-ll-color: var(--pw-leadline-color, currentColor);
 	--pw-ll-stroke: var(--tagline-leadline-stroke, 2px);
+	/* (line and circle: white at 50 % on blue gives light blue) */
+	--pw-ll-opacity: var(--tagline-leadline-opacity, 100%);
 	--pw-ll-dot: var(--tagline-leadline-dot, 12px);
 	--pw-ll-offset: var(--tagline-leadline-offset, 3.25rem);
 	--pw-ll-x: var(--tagline-leadline-dot-offset, 8px);
@@ -96,6 +98,7 @@ section[data-block] :is([data-field="buttons"], [data-field="button"]:not([data-
 	position: absolute;
 	pointer-events: none;
 	box-sizing: border-box;
+	opacity: var(--pw-ll-opacity);
 }
 /* (not measured yet: nothing) */
 [data-field="tagline"][data-leadline]:not([data-leadline-ready])::before,
@@ -164,7 +167,7 @@ section[data-block] :is([data-field="buttons"], [data-field="button"]:not([data-
 	animation: pw-ll-pop 0.35s ease-out 1s forwards;
 }
 @keyframes pw-ll-run { to { clip-path: inset(-30px -30px -30px -30px); } }
-@keyframes pw-ll-pop { 60% { opacity: 1; transform: scale(1.35); } to { opacity: 1; transform: scale(1); } }
+@keyframes pw-ll-pop { 60% { opacity: var(--pw-ll-opacity); transform: scale(1.35); } to { opacity: var(--pw-ll-opacity); transform: scale(1); } }
 /* flowing: the pattern moves towards the circle */
 [data-field="tagline"][data-leadline-motion="flow"][data-leadline-style="dashed"]::before { animation: pw-ll-flow-dash 1.2s linear infinite; }
 [data-field="tagline"][data-leadline-motion="flow"][data-leadline-style="dotted"]::before { animation: pw-ll-flow-dot 0.8s linear infinite; }
@@ -174,7 +177,7 @@ section[data-block] :is([data-field="buttons"], [data-field="button"]:not([data-
 @keyframes pw-ll-flow-wave { to { background-position-x: calc(var(--pw-ll-stroke) * 8); } }
 @media (prefers-reduced-motion: reduce) {
 	[data-field="tagline"][data-leadline]::before,
-	[data-field="tagline"][data-leadline]::after { animation: none !important; clip-path: none !important; opacity: 1 !important; transform: none !important; }
+	[data-field="tagline"][data-leadline]::after { animation: none !important; clip-path: none !important; opacity: var(--pw-ll-opacity) !important; transform: none !important; }
 }
 
 /* -------------- Editor --------------*/

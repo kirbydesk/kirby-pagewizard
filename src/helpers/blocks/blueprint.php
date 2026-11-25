@@ -207,9 +207,8 @@ class pwBlueprint
 					'extends'      => 'pagewizard/fields/tagline',
 					'align'        => $fields['align-tagline'],
 					'alignOptions' => $fieldOptions['tagline']['align'] ?? null,
-					// its line above it: as set for all taglines, or the block's own form
-					'leadline'        => $fields['leadline-tagline'] ?? 'default',
-					'leadlineOptions' => $fieldOptions['tagline']['leadline'] ?? ['default', 'off', 'straight', 'bent'],
+					// its line above it: form and style per tagline, starting as set for the block
+					...pwConfig::taglineLeadlineFields($fields, $fieldOptions),
 				];
 			} elseif ($key === 'heading' && !empty($settings['heading'])) {
 				$out['heading'] = [

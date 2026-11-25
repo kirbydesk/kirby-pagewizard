@@ -12,6 +12,12 @@ export default {
 		multiline: String,
 		flourish: String,
 		leadline: String,
+		leadlinestyle: String,
+		// (form and style a tagline saved before had – set for all taglines then)
+		leadlineBefore: {
+			type: Object,
+			default: null
+		},
 		alignOptions: {
 			default: null
 		},
@@ -37,10 +43,16 @@ export default {
 		leadlineOptions: {
 			type: Array,
 			default: null
+		},
+		leadlinestyleOptions: {
+			type: Array,
+			default: null
 		}
 	},
 	data() {
 		const parsed = this.parseValue();
+		// (a tagline saved before, without its own line: what was set for all taglines then)
+		const before = parsed.text && !parsed.leadline ? (this.leadlineBefore || {}) : {};
 		return {
 			current: {
 				align: parsed.align || this.align || 'left',
@@ -49,7 +61,8 @@ export default {
 				textbackground: parsed.textbackground || this.textbackground || null,
 				multiline: parsed.multiline || this.multiline || null,
 				flourish: parsed.flourish || this.flourish || null,
-				leadline: parsed.leadline || this.leadline || null,
+				leadline: parsed.leadline || before.form || this.leadline || null,
+				leadlinestyle: parsed.leadlinestyle || before.style || this.leadlinestyle || null,
 			}
 		}
 	},
@@ -57,9 +70,17 @@ export default {
 		// the dropdowns shown (each only with its preset and options), in the
 		// order of the drawer
 		toolbarItems() {
-			return ['leadline', 'flourish', 'multiline', 'textbackground', 'align', 'size', 'level']
+			return ['leadline', 'leadlinestyle', 'flourish', 'multiline', 'textbackground', 'align', 'size', 'level']
 				.filter(key => this[key] && this[key + 'Options'])
-				.map(key => ({ key, value: this.current[key], options: this[key + 'Options'] }));
+				// (the line's style only with a line; wavy only for a straight one)
+				.filter(key => key !== 'leadlinestyle' || this.current.leadline !== 'off')
+				.map(key => ({ key, value: key === 'leadlinestyle' ? this.lineStyle : this.current[key], options: key === 'leadlinestyle' ? this.lineStyles : this[key + 'Options'] }));
+		},
+		lineStyles() {
+			return (this.leadlinestyleOptions || []).filter(style => style !== 'wavy' || this.current.leadline === 'straight');
+		},
+		lineStyle() {
+			return this.lineStyles.includes(this.current.leadlinestyle) ? this.current.leadlinestyle : (this.lineStyles[0] || null);
 		}
 	},
 	watch: {
@@ -85,8 +106,11 @@ export default {
 			if (textbackground) data.textbackground = textbackground;
 			if (multiline) data.multiline = multiline;
 			if (flourish) data.flourish = flourish;
-			// (the tagline's line: only the block's own form, "as set" stays out)
-			if (leadline && leadline !== 'default') data.leadline = leadline;
+			// (the tagline's line: form, and with a line its style)
+			if (leadline && this.leadlineOptions) {
+				data.leadline = leadline;
+				if (leadline !== 'off' && this.lineStyle) data.leadlinestyle = this.lineStyle;
+			}
 			this.$emit('input', JSON.stringify(data));
 		},
 		// a dropdown chose a value

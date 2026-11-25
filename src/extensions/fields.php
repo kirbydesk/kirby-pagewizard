@@ -86,6 +86,13 @@ return [
 			'leadline' => function (?string $leadline = null) {
 				return $leadline;
 			},
+			'leadlinestyle' => function (?string $leadlinestyle = null) {
+				return $leadlinestyle;
+			},
+			// (form and style a tagline saved before had – set for all taglines then)
+			'leadlineBefore' => function ($leadlineBefore = null) {
+				return $leadlineBefore;
+			},
 			'flourish' => function (?string $flourish = null) {
 				return $flourish;
 			},
@@ -106,6 +113,9 @@ return [
 			},
 			'leadlineOptions' => function ($leadlineOptions = null) {
 				return $leadlineOptions;
+			},
+			'leadlinestyleOptions' => function ($leadlinestyleOptions = null) {
+				return $leadlinestyleOptions;
 			},
 			'flourishOptions' => function ($flourishOptions = null) {
 				return $flourishOptions;
