@@ -90,6 +90,9 @@ header.desktop {
 					&:hover {
 						@apply text-(--nav-flyout-textcolor-hover) bg-(--nav-flyout-bgcolor-hover);
 					}
+					&.active {
+						@apply text-(--nav-flyout-textcolor-active) bg-(--nav-flyout-bgcolor-active);
+					}
 				}
 			}
 			&.language {

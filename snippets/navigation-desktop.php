@@ -20,12 +20,15 @@
 				$flip     = $flyoutFlipFrom > 0 && $itemIndex >= $flyoutFlipFrom ? ' flip' : '';
 				$currentIndex = $itemIndex;
 				$itemIndex++;
+				// Active: this page or one below it (colours "Link :Active" in the Project Wizard)
+				$active  = $item->isOpen() ? ' active' : '';
+				$current = fn ($p) => $p->isActive() ? ' aria-current="page"' : '';
 
 				/* Navigation items */ ?>
 				<div class="navitem<?= $flip ?>">
 					<?php if ($children->isNotEmpty()) : ?>
 						<div
-							class="item"
+							class="item<?= $active ?>"
 							tabindex="<?=$tabindex?>"
 							role="button"
 							aria-haspopup="true"
@@ -46,14 +49,14 @@
 								</svg>
 							</span><?php endif; ?>
 							<div class="flyout" x-show="isOpen(<?= $currentIndex ?>)" x-transition.opacity.duration.200ms x-cloak>
-								<a href="<?= $item->url() ?>" tabindex="<?=$tabindex?>"><?= $item->title() ?></a>
+								<a href="<?= $item->url() ?>" tabindex="<?=$tabindex?>"<?= $item->isActive() ? ' class="active"' : '' ?><?= $current($item) ?>><?= $item->title() ?></a>
 									<?php foreach ($children as $child) : ?>
-									<a href="<?= $child->url() ?>" class="border-t" tabindex="<?=$tabindex?>"><?= $child->title() ?></a>
+									<a href="<?= $child->url() ?>" class="border-t<?= $child->isOpen() ? ' active' : '' ?>" tabindex="<?=$tabindex?>"<?= $current($child) ?>><?= $child->title() ?></a>
 									<?php endforeach ?>
 							</div>
 						</div>
 					<?php else : ?>
-						<a class="item" href="<?= $item->url() ?>" tabindex="<?=$tabindex?>"><?= $item->navigationtitle()->or($item->title()); ?></a>
+						<a class="item<?= $active ?>" href="<?= $item->url() ?>" tabindex="<?=$tabindex?>"<?= $current($item) ?>><?= $item->navigationtitle()->or($item->title()); ?></a>
 					<?php endif; $tabindex++; ?>
 				</div><?php
 
