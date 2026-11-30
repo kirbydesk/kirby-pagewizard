@@ -1281,6 +1281,51 @@
 			}
 		},
 		"vars": {
+			"breadcrumb-show": {
+				"value": "off",
+				"options": [
+					"off",
+					"on"
+				]
+			},
+			"breadcrumb-position": {
+				"value": "before",
+				"options": [
+					"before",
+					"after"
+				]
+			},
+			"breadcrumb-separator": {
+				"value": "slash",
+				"options": [
+					"slash",
+					"chevron",
+					"arrow"
+				]
+			},
+			"breadcrumb-home": {
+				"value": "text",
+				"options": [
+					"text",
+					"icon"
+				]
+			},
+			"breadcrumb-current": {
+				"value": "on",
+				"options": [
+					"on",
+					"off"
+				]
+			},
+			"breadcrumb-spacing": {
+				"default": "1.5rem",
+				"lg": "2rem",
+				"xl": "2rem",
+				"unit": "rem",
+				"step": 0.1,
+				"min": 0,
+				"max": 10
+			},
 			"breadcrumb-font-family": {
 				"value": "default",
 				"type": "font-family"

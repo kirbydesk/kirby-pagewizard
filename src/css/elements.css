@@ -443,6 +443,64 @@ section[data-block] [data-entry] > [data-field="text"] > * + * {
 	letter-spacing: var(--breadcrumb-letter-spacing);
 	text-transform: var(--breadcrumb-text-transform);
 	font-style: var(--breadcrumb-font-style);
-	margin: 0;
+	margin: 0 0 var(--breadcrumb-spacing);
 	padding: 0;
+	/* in split layouts (intro beside the items) across all columns */
+	grid-column: 1 / -1;
+	width: 100%;
+
+	/* after the heading: the space above and below, aligned as the heading */
+	&[data-position="after"] {
+		margin-top: var(--breadcrumb-spacing);
+	}
+
+	ol {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25em 0.5em;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	&[data-align="center"] ol { justify-content: center; }
+	&[data-align="right"] ol  { justify-content: flex-end; }
+
+	li {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5em;
+		margin: 0;
+		padding: 0;
+	}
+	a {
+		text-decoration: none;
+	}
+	[data-home-icon] {
+		display: inline-flex;
+		svg { display: block; width: 1.1em; height: 1.1em; }
+	}
+
+	/* the separator before every item but the first */
+	li + li::before {
+		content: "/" / "";
+		opacity: 0.6;
+	}
+	&[data-separator="chevron"] li + li::before { content: "›" / ""; }
+	&[data-separator="arrow"] li + li::before { content: "→" / ""; }
+
+	/* the "…" for the middle of a long path: only on phones */
+	li[data-ellipsis] { display: none; }
+}
+/* phones: one line – the middle of a long path as "…", a long last name cut
+   off with "…" */
+@media (max-width: 639px) {
+	[data-field="breadcrumb"] {
+		ol { flex-wrap: nowrap; min-width: 0; }
+		li { white-space: nowrap; flex-shrink: 0; }
+		li[data-middle] { display: none; }
+		li[data-ellipsis] { display: inline-flex; }
+		li:last-child { flex-shrink: 1; min-width: 0; }
+		li:last-child > * { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+	}
 }

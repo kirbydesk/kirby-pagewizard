@@ -76,10 +76,19 @@ section[data-block]{
 	[data-field="breadcrumb"] {
 		color: var(--element-breadcrumb-text);
 
-		a:hover {
-			color: var(--element-breadcrumb-text-hover);
+		/* (its links: its own colour, not the block's link colour) */
+		a {
+			color: inherit;
+
+			&:hover {
+				color: var(--element-breadcrumb-text-hover);
+			}
+			&:active {
+				color: var(--element-breadcrumb-text-active);
+			}
 		}
-		a:active {
+		/* the current page */
+		[aria-current] {
 			color: var(--element-breadcrumb-text-active);
 		}
 	}
@@ -213,10 +222,19 @@ section[data-block][data-style="variant"] {
 	[data-field="breadcrumb"] {
 		color: var(--element-breadcrumb-text-variant);
 
-		a:hover {
-			color: var(--element-breadcrumb-text-hover-variant);
+		/* (its links: its own colour, not the block's link colour) */
+		a {
+			color: inherit;
+
+			&:hover {
+				color: var(--element-breadcrumb-text-hover-variant);
+			}
+			&:active {
+				color: var(--element-breadcrumb-text-active-variant);
+			}
 		}
-		a:active {
+		/* the current page */
+		[aria-current] {
 			color: var(--element-breadcrumb-text-active-variant);
 		}
 	}
@@ -354,10 +372,19 @@ section[data-block][data-style="variant2"] {
 	[data-field="breadcrumb"] {
 		color: var(--element-breadcrumb-text-variant2);
 
-		a:hover {
-			color: var(--element-breadcrumb-text-hover-variant2);
+		/* (its links: its own colour, not the block's link colour) */
+		a {
+			color: inherit;
+
+			&:hover {
+				color: var(--element-breadcrumb-text-hover-variant2);
+			}
+			&:active {
+				color: var(--element-breadcrumb-text-active-variant2);
+			}
 		}
-		a:active {
+		/* the current page */
+		[aria-current] {
 			color: var(--element-breadcrumb-text-active-variant2);
 		}
 	}
@@ -492,10 +519,19 @@ section[data-block][data-style="variant3"] {
 	[data-field="breadcrumb"] {
 		color: var(--element-breadcrumb-text-variant3);
 
-		a:hover {
-			color: var(--element-breadcrumb-text-hover-variant3);
+		/* (its links: its own colour, not the block's link colour) */
+		a {
+			color: inherit;
+
+			&:hover {
+				color: var(--element-breadcrumb-text-hover-variant3);
+			}
+			&:active {
+				color: var(--element-breadcrumb-text-active-variant3);
+			}
 		}
-		a:active {
+		/* the current page */
+		[aria-current] {
 			color: var(--element-breadcrumb-text-active-variant3);
 		}
 	}

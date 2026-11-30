@@ -29,6 +29,12 @@
 	section[data-block-id="<?=$blockid?>"] [data-field="icon"] svg {
 		fill: <?=$textcolor?>;
 	}
+	section[data-block-id="<?=$blockid?>"] [data-field="breadcrumb"] {
+		color: color-mix(in srgb, <?=$textcolor?> 75%, transparent);
+	}
+	section[data-block-id="<?=$blockid?>"] [data-field="breadcrumb"] :is(a:hover, [aria-current]) {
+		color: <?=$textcolor?>;
+	}
 	section[data-block-id="<?=$blockid?>"] [data-opacity="dimmed"]{
 		color: color-mix(in srgb, <?=$textcolor?> 80%, transparent);
 	}

@@ -31,4 +31,6 @@
 		if ($flourish) {
 			echo '<div data-flourish data-align="'.($heading['align'] ?? null).'"></div>'."\n";
 		}
+		// the breadcrumb after the heading (Project Wizard › Elements › Breadcrumbs)
+		echo pwBreadcrumb::forHeading($content, $heading['align'] ?? null);
 	endif;

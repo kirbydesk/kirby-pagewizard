@@ -1,0 +1,10 @@
+---
+# (a switch: off – also on pages from before – means shown; only while the
+# breadcrumb is switched on in Project Wizard › Elements › Breadcrumbs)
+label: pw.field.breadcrumb-hidden
+type: toggle
+text:
+  - pw.option.breadcrumb-hidden.show
+  - pw.option.breadcrumb-hidden.hide
+help: pw.field.breadcrumb-hidden.help
+width: 1/2

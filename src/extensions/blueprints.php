@@ -176,6 +176,12 @@ return [
 	'pagewizard/fields/meta-author' => __DIR__ . '/../../blueprints/fields/meta-author.yml',
 	'pagewizard/fields/meta-image' => __DIR__ . '/../../blueprints/fields/meta-image.yml',
 	'pagewizard/fields/seo-index' => __DIR__ . '/../../blueprints/fields/seo-index.yml',
+	// (only while the breadcrumb is switched on in Project Wizard › Elements)
+	'pagewizard/fields/breadcrumb-hidden' => function () {
+		return pwBreadcrumb::settings()['show']
+			? \Kirby\Data\Data::read(__DIR__ . '/../../blueprints/fields/breadcrumb-hidden.yml')
+			: ['type' => 'hidden'];
+	},
 	'pagewizard/fields/meta-description' => __DIR__ . '/../../blueprints/fields/meta-description.yml',
 	'pagewizard/fields/meta-keywords' => __DIR__ . '/../../blueprints/fields/meta-keywords.yml',
 	'pagewizard/fields/meta-navigationtitle' => __DIR__ . '/../../blueprints/fields/meta-navigationtitle.yml',

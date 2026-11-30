@@ -46,6 +46,9 @@ class pwSnippet
 	 */
 	public static function sectionOpen(string $blockName, $block, array $settings = [], string $extraAttrs = ''): string
 	{
+		// (the breadcrumb asks whether the block shows a heading)
+		pwBreadcrumb::remember($block, $settings);
+
 		$out  = '<section';
 		$out .= ' data-block="' . $blockName . '"';
 		$out .= ' data-block-id="b' . $block->id() . '"';
@@ -101,6 +104,8 @@ class pwSnippet
 		$out .= ' data-grid-offset-lg="' . $block->gridoffsetlg()->value() . '"';
 		$out .= ' data-grid-offset-xl="' . $block->gridoffsetxl()->value() . '"';
 		$out .= '>' . "\n";
+		// the breadcrumb at the top of the page's first block (pwBreadcrumb)
+		$out .= pwBreadcrumb::forGridOpen($block);
 		return $out;
 	}
 

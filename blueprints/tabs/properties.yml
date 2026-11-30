@@ -26,3 +26,5 @@ sections:
         extends: pagewizard/fields/meta-navigationtitle
       metaTeaser:
         extends: pagewizard/fields/meta-teaser
+      breadcrumbHidden:
+        extends: pagewizard/fields/breadcrumb-hidden
