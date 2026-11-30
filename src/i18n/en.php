@@ -595,6 +595,7 @@
 	'pw.fieldsets.dynamic-blocks' => 'Dynamic',
 
 	'pw.block.shared.name' => 'Shared block',
+	'pw.block.shared.empty' => 'No block selected',
 	'pw.block.shared.field.label' => 'Block',
 	'pw.block.shared.field.help' => 'Create or modify shared blocks in the <a href="site?tab=shared">project settings</a>.',
 

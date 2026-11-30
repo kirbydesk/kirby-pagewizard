@@ -1,12 +1,14 @@
 <template>
 	<div class="pwPreview" data-kirbyblock="shared" @dblclick="open">
-		<div class="shared">
+		<!-- nothing chosen (or the shared block is gone): shown in grey, so it
+		     is seen and can be chosen or removed -->
+		<div class="shared" :class="{ 'is-empty': isEmpty }">
 			<div class="name">
-				<k-icon v-if="icon" :type="icon" />
-				<span class="blockname">{{ blockName }}</span>
+				<k-icon v-if="isEmpty || icon" :type="isEmpty ? 'shared-block' : icon" />
+				<span class="blockname">{{ isEmpty ? $t('pw.block.shared.name') : blockName }}</span>
 			</div>
 			<span>|</span>
-			<em class="sharedname">{{ label }}</em>
+			<em class="sharedname">{{ isEmpty ? $t('pw.block.shared.empty') : label }}</em>
 		</div>
 	</div>
 </template>
@@ -14,9 +16,16 @@
 <script>
 export default {
 	data() {
-		return { sharedItems: [] }
+		return { sharedItems: [], loaded: false }
 	},
 	computed: {
+		item() {
+			return this.sharedItems.find(i => i.value === this.content.sharedid) || null;
+		},
+		// (only once the shared blocks are known: no grey flash while loading)
+		isEmpty() {
+			return !this.content.sharedid || (this.loaded && !this.item);
+		},
 		label() {
 			const item = this.sharedItems.find(i => i.value === this.content.sharedid);
 			return item?.label || this.content.sharedid || '';
@@ -37,6 +46,7 @@ export default {
 		} catch(e) {
 			this.sharedItems = [];
 		}
+		this.loaded = true;
 	}
 }
 </script>
@@ -57,6 +67,10 @@ div.shared {
 	}
 	.sharedname {
 		opacity: .7;
+	}
+	&.is-empty {
+		color: var(--color-text-dimmed);
+		background-color: var(--color-gray-200);
 	}
 }
 </style>

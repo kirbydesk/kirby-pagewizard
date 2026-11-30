@@ -5,7 +5,6 @@ fields:
     type: select
     label: pw.block.shared.field.label
     help: pw.block.shared.field.help
-    required: true
     options:
       type: query
       query: site.sharedblocks.toBlocks

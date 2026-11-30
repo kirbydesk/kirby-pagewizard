@@ -596,6 +596,7 @@
 
 	'pw.block.shared.name' => 'Geteilter Block',
 	'pw.block.shared.field.label' => 'Block',
+	'pw.block.shared.empty' => 'Kein Block ausgewählt',
 	'pw.block.shared.field.help' => 'Geteilte Blöcke legst du in den <a href="site?tab=shared">Projekteinstellungen</a> an oder bearbeitest sie dort.',
 
 
