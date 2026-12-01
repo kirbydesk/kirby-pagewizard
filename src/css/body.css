@@ -125,6 +125,23 @@ section[data-block] {
 	margin-bottom: calc(var(--heading-line-height) * 1em - var(--heading-marked-line-height) * 1em);
 }
 
+/* the marking with an effect (heading.php): the bars below, blended with
+   the picture (their text invisible), the text above in its own colour.
+   The text needs its own layer: the blended bars are one, and would be
+   painted over plain text */
+[data-marked-stack] {
+	display: grid;
+	> * { grid-area: 1 / 1; }
+}
+[data-marked-bars] [data-textbackground] { color: transparent; }
+[data-marked-text] { position: relative; }
+[data-marked-text] [data-textbackground] { background-color: transparent; }
+[data-blend="multiply"] > [data-marked-bars] { mix-blend-mode: multiply; }
+[data-blend="screen"]   > [data-marked-bars] { mix-blend-mode: screen; }
+[data-blend="overlay"]  > [data-marked-bars] { mix-blend-mode: overlay; }
+[data-blend="color"]    > [data-marked-bars] { mix-blend-mode: color; }
+[data-blend="darken"]   > [data-marked-bars] { mix-blend-mode: darken; }
+
 /* -------------- Flourish --------------*/
 [data-flourish] {
 	display: block;

@@ -80,6 +80,9 @@ return [
 			'textbackground' => function (?string $textbackground = null) {
 				return $textbackground;
 			},
+			'blend' => function (?string $blend = null) {
+				return $blend;
+			},
 			'multiline' => function (?string $multiline = null) {
 				return $multiline;
 			},
@@ -107,6 +110,9 @@ return [
 			},
 			'textbackgroundOptions' => function ($textbackgroundOptions = null) {
 				return $textbackgroundOptions;
+			},
+			'blendOptions' => function ($blendOptions = null) {
+				return $blendOptions;
 			},
 			'multilineOptions' => function ($multilineOptions = null) {
 				return $multilineOptions;

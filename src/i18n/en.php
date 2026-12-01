@@ -150,6 +150,7 @@
 
 	'pw.login.title' => 'Protected',
 
+	'pw.toolbar.blend' => 'Effect',
 	'pw.toolbar.align' => 'Align',
 	'pw.toolbar.flourish' => 'Flourish',
 	'pw.toolbar.leadline' => 'Lead line',
@@ -167,6 +168,12 @@
 	'pw.toolbar.size' => 'Size',
 	'pw.toolbar.style' => 'List style',
 	'pw.toolbar.textbackground' => 'Text background',
+	'pw.option.blend-normal' => 'Normal',
+	'pw.option.blend-multiply' => 'Multiply',
+	'pw.option.blend-screen' => 'Screen',
+	'pw.option.blend-overlay' => 'Overlay',
+	'pw.option.blend-color' => 'Color',
+	'pw.option.blend-darken' => 'Darken',
 
 	'pw.field.image-aria-describedby' => 'Long description',
 	'pw.field.image-aria-describedby.help' => 'A more detailed image description including visually important but not immediately obvious details. This field is output as an `aria-describedby` attribute and provides additional context for screen reader users.',

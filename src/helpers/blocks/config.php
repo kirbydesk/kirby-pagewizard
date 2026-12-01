@@ -698,6 +698,8 @@ class pwConfig
 
 	public const LEADLINE_FORMS  = ['off', 'straight', 'bent'];
 	public const LEADLINE_STYLES = ['solid', 'dashed', 'dotted', 'wavy'];
+	/** the effects of a heading's marking with the picture below it (mix-blend-mode) */
+	public const BLENDS = ['normal', 'multiply', 'screen', 'overlay', 'color', 'darken'];
 
 	/**
 	 * Form and style of the tagline's line from the time they were set for all

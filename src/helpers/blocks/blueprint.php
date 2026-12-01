@@ -221,6 +221,9 @@ class pwBlueprint
 					'levelOptions' => $fieldOptions['heading']['level'] ?? null,
 					'textbackground'        => $fields['textbackground-heading'] ?? null,
 					'textbackgroundOptions' => $fieldOptions['heading']['textbackground'] ?? null,
+					// (only blocks with a picture behind the heading offer an effect)
+					'blend'        => $fields['blend-heading'] ?? null,
+					'blendOptions' => $fieldOptions['heading']['blend'] ?? null,
 					'multiline'        => $fields['multiline-heading'] ?? null,
 					'multilineOptions' => $fieldOptions['heading']['multiline'] ?? null,
 					'flourish'         => $fields['flourish-heading'] ?? null,

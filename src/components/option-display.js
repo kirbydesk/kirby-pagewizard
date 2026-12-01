@@ -59,5 +59,7 @@ export function optionText(type, value, t, options) {
 	if (type === 'leadlinestyle') return t('pw.option.leadlinestyle-' + value, value);
 	// a list's style: bullets, numbers or none
 	if (type === 'style') return t('pw.option.list-' + value, value);
+	// the marking's effect with the picture below
+	if (type === 'blend') return t('pw.option.blend-' + value, value);
 	return t('pw.option.' + value, value);
 }

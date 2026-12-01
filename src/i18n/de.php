@@ -150,6 +150,7 @@
 
 	'pw.login.title' => 'Geschützt',
 
+	'pw.toolbar.blend' => 'Effekt',
 	'pw.toolbar.align' => 'Ausrichtung',
 	'pw.toolbar.flourish' => 'Zierelement',
 	'pw.toolbar.leadline' => 'Zierlinie',
@@ -167,6 +168,12 @@
 	'pw.toolbar.size' => 'Größe',
 	'pw.toolbar.style' => 'Listenstil',
 	'pw.toolbar.textbackground' => 'Texthintergrund',
+	'pw.option.blend-normal' => 'Normal',
+	'pw.option.blend-multiply' => 'Multiplizieren',
+	'pw.option.blend-screen' => 'Negativ multiplizieren',
+	'pw.option.blend-overlay' => 'Ineinanderkopieren',
+	'pw.option.blend-color' => 'Farbe',
+	'pw.option.blend-darken' => 'Abdunkeln',
 
 	'pw.field.image-aria-describedby' => 'Ausführliche Beschreibung',
 	'pw.field.image-aria-describedby.help' => 'Eine ausführlichere Bildbeschreibung mit visuell wichtigen, aber nicht sofort erkennbaren Details. Das Feld wird als `aria-describedby`-Attribut ausgegeben und gibt Screenreader-Nutzern zusätzlichen Kontext.',

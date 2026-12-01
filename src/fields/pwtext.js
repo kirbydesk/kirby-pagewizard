@@ -36,6 +36,11 @@ export default {
 			type: Array,
 			default: null
 		},
+		blend: String,
+		blendOptions: {
+			type: Array,
+			default: null
+		},
 		flourishOptions: {
 			type: Array,
 			default: null
@@ -59,6 +64,7 @@ export default {
 				level: parsed.level || this.level || 'h2',
 				size: parsed.size || this.size || '2xl',
 				textbackground: parsed.textbackground || this.textbackground || null,
+				blend: parsed.blend || this.blend || null,
 				multiline: parsed.multiline || this.multiline || null,
 				flourish: parsed.flourish || this.flourish || null,
 				leadline: parsed.leadline || before.form || this.leadline || null,
@@ -70,8 +76,10 @@ export default {
 		// the dropdowns shown (each only with its preset and options), in the
 		// order of the drawer
 		toolbarItems() {
-			return ['leadline', 'leadlinestyle', 'flourish', 'multiline', 'textbackground', 'align', 'size', 'level']
+			return ['leadline', 'leadlinestyle', 'flourish', 'multiline', 'textbackground', 'blend', 'align', 'size', 'level']
 				.filter(key => this[key] && this[key + 'Options'])
+				// (the marking's effect only with a marking, and only with a choice)
+				.filter(key => key !== 'blend' || (this.current.textbackground === 'enabled' && this.blendOptions.length > 1))
 				// (the line's style only with a line; wavy only for a straight one)
 				.filter(key => key !== 'leadlinestyle' || this.current.leadline !== 'off')
 				.map(key => ({ key, value: key === 'leadlinestyle' ? this.lineStyle : this.current[key], options: key === 'leadlinestyle' ? this.lineStyles : this[key + 'Options'] }));
@@ -101,9 +109,10 @@ export default {
 			}
 		},
 		emitValue(text) {
-			const { align, level, size, textbackground, multiline, flourish, leadline } = this.current;
+			const { align, level, size, textbackground, blend, multiline, flourish, leadline } = this.current;
 			const data = { text, align, level, size };
 			if (textbackground) data.textbackground = textbackground;
+			if (blend && this.blendOptions) data.blend = blend;
 			if (multiline) data.multiline = multiline;
 			if (flourish) data.flourish = flourish;
 			// (the tagline's line: form, and with a line its style)
