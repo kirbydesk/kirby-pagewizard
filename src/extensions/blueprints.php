@@ -97,9 +97,45 @@ return [
 	'tabs/properties' => __DIR__ . '/../../blueprints/tabs/properties.yml',
 	'tabs/scripts' => __DIR__ . '/../../blueprints/tabs/scripts.yml',
 	'tabs/settings' => __DIR__ . '/../../blueprints/tabs/settings.yml',
-	'tabs/site' => __DIR__ . '/../../blueprints/tabs/site.yml',
-	'tabs/structure' => __DIR__ . '/../../blueprints/tabs/structure.yml',
-	'tabs/substructure' => __DIR__ . '/../../blueprints/tabs/substructure.yml',
+	'tabs/site' => function () {
+		// (with the page types of other plugins that may be created here)
+		$data = \Kirby\Data\Data::read(__DIR__ . '/../../blueprints/tabs/site.yml');
+		$more = pwConfig::pageTypesFor('site');
+		if ($more === []) return $data;
+		foreach ($data['columns'] as &$column) {
+			foreach ($column['sections'] as &$section) {
+				if (($section['type'] ?? null) !== 'pages') continue;
+				$section['templates'] = array_values(array_unique([...($section['templates'] ?? []), ...$more]));
+			}
+		}
+		return $data;
+	},
+	'tabs/structure' => function () {
+		// (with the page types of other plugins that may be created here)
+		$data = \Kirby\Data\Data::read(__DIR__ . '/../../blueprints/tabs/structure.yml');
+		$more = pwConfig::pageTypesFor('category');
+		if ($more === []) return $data;
+		foreach ($data['columns'] as &$column) {
+			foreach ($column['sections'] as &$section) {
+				if (($section['type'] ?? null) !== 'pages') continue;
+				$section['templates'] = array_values(array_unique([...($section['templates'] ?? []), ...$more]));
+			}
+		}
+		return $data;
+	},
+	'tabs/substructure' => function () {
+		// (with the page types of other plugins that may be created here)
+		$data = \Kirby\Data\Data::read(__DIR__ . '/../../blueprints/tabs/substructure.yml');
+		$more = pwConfig::pageTypesFor('subcategory');
+		if ($more === []) return $data;
+		foreach ($data['columns'] as &$column) {
+			foreach ($column['sections'] as &$section) {
+				if (($section['type'] ?? null) !== 'pages') continue;
+				$section['templates'] = array_values(array_unique([...($section['templates'] ?? []), ...$more]));
+			}
+		}
+		return $data;
+	},
 
 	/* -------------- Blocks --------------*/
 	'blocks/pwButtons' => __DIR__ . '/../../blueprints/blocks/buttons/index.yml',

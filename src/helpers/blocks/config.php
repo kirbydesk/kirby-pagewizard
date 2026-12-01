@@ -3,6 +3,33 @@
 class pwConfig
 {
 	private static array $configPaths = [];
+
+	/** page types of other plugins (pageType()), by template */
+	private static array $pageTypes = [];
+
+	/**
+	 * A page type of another plugin (e.g. kirby-newsroom's blog): where it
+	 * may be created – "site" (Website), "category" (in a category) – and
+	 * whether its children show in the menu.
+	 * ['parents' => ['site', 'category'], 'menuChildren' => false]
+	 */
+	public static function pageType(string $template, array $options = []): void
+	{
+		self::$pageTypes[$template] = $options + ['parents' => ['site', 'category'], 'menuChildren' => true];
+	}
+
+	/** the page types that may be created under a parent ("site", "category", "subcategory") */
+	public static function pageTypesFor(string $parent): array
+	{
+		return array_keys(array_filter(self::$pageTypes, fn ($type) => in_array($parent, $type['parents'], true)));
+	}
+
+	/** a page's children in the menu: its listed ones, unless its type keeps them out */
+	public static function menuChildren(\Kirby\Cms\Page $page): \Kirby\Cms\Pages
+	{
+		$type = self::$pageTypes[$page->intendedTemplate()->name()] ?? null;
+		return $type && $type['menuChildren'] === false ? new \Kirby\Cms\Pages([]) : $page->children()->listed();
+	}
 	private static ?array $projectConfig = null;
 	/** @deprecated — font generation now checks $imports directly */
 	private static bool $fontsGenerated = false;

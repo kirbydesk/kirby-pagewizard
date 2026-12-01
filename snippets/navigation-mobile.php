@@ -3,7 +3,7 @@
 	$expandableIndex = 0;
 
 	foreach ($items as $item) {
-		if ($item->children()->listed()->isNotEmpty()) {
+		if (pwConfig::menuChildren($item)->isNotEmpty()) {
 			if ($item->isOpen() && $initialOpenItem === null) {
 				$initialOpenItem = $expandableIndex;
 			}
@@ -42,7 +42,7 @@
 				if ($config['home-mobile'] ?? true) : ?><li><?php $hp = $site->homePage() ?><a href="<?= $hp ? $hp->url() : $site->url() ?>" tabindex="<?=$tabindex?>" class="block py-3 pl-4 pr-5 border-t"><?= $hp ? $hp->title()->html() : $site->title()->html() ?></a></li><?php $tabindex++; endif;
 
 				foreach ($items as $item) :
-				$children = $item->children()->listed();
+				$children = pwConfig::menuChildren($item);
 
 				// Item Active ?
 				$liClasses = [];

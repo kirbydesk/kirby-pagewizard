@@ -16,7 +16,7 @@
 
 				foreach ($items as $item) :
 
-				$children = $item->children()->listed();
+				$children = pwConfig::menuChildren($item);
 				$flip     = $flyoutFlipFrom > 0 && $itemIndex >= $flyoutFlipFrom ? ' flip' : '';
 				$currentIndex = $itemIndex;
 				$itemIndex++;
