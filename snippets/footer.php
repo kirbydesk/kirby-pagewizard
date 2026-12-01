@@ -74,6 +74,9 @@ $navSprite = file_exists($kirby->roots()->index() . '/site/patches/sprites/symbo
 echo '<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="display:none">' . "\n";
 echo file_get_contents($navSprite) . "\n";
 echo '</svg>' . "\n";
+
+// the project's own scripts (Website › Scripts)
+echo pwScripts::body();
 ?>
 </body>
 </html>

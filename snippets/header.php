@@ -3,7 +3,7 @@
 	<head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-		<meta name="theme-color" content="var(--darkred)">
+<?= pwScripts::head() ?>		<meta name="theme-color" content="var(--darkred)">
 		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 		<meta http-equiv="X-UA-Compatible" content="ie=edge"><?php
 

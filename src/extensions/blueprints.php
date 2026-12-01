@@ -95,6 +95,7 @@ return [
 		return $data;
 	},
 	'tabs/properties' => __DIR__ . '/../../blueprints/tabs/properties.yml',
+	'tabs/scripts' => __DIR__ . '/../../blueprints/tabs/scripts.yml',
 	'tabs/settings' => __DIR__ . '/../../blueprints/tabs/settings.yml',
 	'tabs/site' => __DIR__ . '/../../blueprints/tabs/site.yml',
 	'tabs/structure' => __DIR__ . '/../../blueprints/tabs/structure.yml',

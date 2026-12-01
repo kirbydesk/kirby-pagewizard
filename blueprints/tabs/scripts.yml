@@ -1,0 +1,32 @@
+---
+label: pw.tab.scripts
+icon: code
+columns:
+  - width: 1/1
+    sections:
+      scripts:
+        type: fields
+        fields:
+          scriptsShow:
+            type: toggle
+            label: pw.field.scripts-show
+            help: pw.field.scripts-show.help
+            translate: false
+          scriptsHead:
+            type: textarea
+            label: pw.field.scripts-head
+            help: pw.field.scripts-head.help
+            font: monospace
+            buttons: false
+            size: medium
+            spellcheck: false
+            translate: false
+          scriptsBody:
+            type: textarea
+            label: pw.field.scripts-body
+            help: pw.field.scripts-body.help
+            font: monospace
+            buttons: false
+            size: medium
+            spellcheck: false
+            translate: false
