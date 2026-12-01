@@ -997,6 +997,11 @@
 						"left": "flex-start",
 						"center": "center",
 						"right": "flex-end"
+					},
+					"button-text-align": {
+						"left": "left",
+						"center": "center",
+						"right": "right"
 					}
 				}
 			},
@@ -1022,6 +1027,10 @@
 					},
 					"button-mobile-justify": {
 						"as-set": "var(--button-justify)",
+						"full-width": "center"
+					},
+					"button-mobile-text-align": {
+						"as-set": "var(--button-text-align)",
 						"full-width": "center"
 					}
 				}

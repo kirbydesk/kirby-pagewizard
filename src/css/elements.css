@@ -324,8 +324,10 @@ section[data-block] [data-entry] > [data-field="text"] > * + * {
 	display: var(--button-display);
 	width: var(--button-inner-width);
 	max-width: 100%;
-	/* text and icon left, centred or right in the manual width */
+	/* text and icon left, centred or right in the manual width – a text
+	   over two lines as well */
 	justify-content: var(--button-justify);
+	text-align: var(--button-text-align, center);
 	align-items: center;
 	text-decoration: none;
 	color: var(--element-button-text);
@@ -374,6 +376,7 @@ section[data-block] [data-entry] > [data-field="text"] > * + * {
 		display: var(--button-mobile-display, var(--button-display));
 		width: var(--button-mobile-inner, var(--button-inner-width));
 		justify-content: var(--button-mobile-justify, var(--button-justify));
+		text-align: var(--button-mobile-text-align, var(--button-text-align, center));
 	}
 }
 
