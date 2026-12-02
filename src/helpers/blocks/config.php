@@ -10,18 +10,23 @@ class pwConfig
 	/**
 	 * A page type of another plugin (e.g. kirby-newsroom's blog): where it
 	 * may be created – "site" (Website), "category" (in a category) – and
-	 * whether its children show in the menu.
-	 * ['parents' => ['site', 'category'], 'menuChildren' => false]
+	 * whether its children show in the menu and whether it may be created
+	 * now ("available": a function, false e.g. when there may be only one).
+	 * ['parents' => ['site', 'category'], 'menuChildren' => false, 'available' => fn () => true]
 	 */
 	public static function pageType(string $template, array $options = []): void
 	{
-		self::$pageTypes[$template] = $options + ['parents' => ['site', 'category'], 'menuChildren' => true];
+		self::$pageTypes[$template] = $options + ['parents' => ['site', 'category'], 'menuChildren' => true, 'available' => null];
 	}
 
-	/** the page types that may be created under a parent ("site", "category", "subcategory") */
-	public static function pageTypesFor(string $parent): array
+	/**
+	 * the page types under a parent ("site", "category", "subcategory"): all
+	 * of them (to list the pages), or only those that may be created now
+	 */
+	public static function pageTypesFor(string $parent, bool $creatable = false): array
 	{
-		return array_keys(array_filter(self::$pageTypes, fn ($type) => in_array($parent, $type['parents'], true)));
+		return array_keys(array_filter(self::$pageTypes, fn ($type) => in_array($parent, $type['parents'], true)
+			&& (!$creatable || !is_callable($type['available']) || ($type['available'])() !== false)));
 	}
 
 	/** a page's children in the menu: its listed ones, unless its type keeps them out */

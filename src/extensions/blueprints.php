@@ -15,6 +15,26 @@ $pwSortBlocks = function (array $types): array {
 	return $types;
 };
 
+/**
+ * A structure tab with the page types of other plugins (pwConfig::pageType()):
+ * their pages listed, new ones offered only while they may be created
+ */
+$pwPageTypes = function (string $file, string $parent): array {
+	$data = \Kirby\Data\Data::read($file);
+	$all  = pwConfig::pageTypesFor($parent);
+	if ($all === []) return $data;
+	$creatable = pwConfig::pageTypesFor($parent, true);
+	foreach ($data['columns'] as &$column) {
+		foreach ($column['sections'] as &$section) {
+			if (($section['type'] ?? null) !== 'pages') continue;
+			$own = $section['templates'] ?? [];
+			$section['templates'] = array_values(array_unique([...$own, ...$all]));
+			if ($creatable !== $all) $section['create'] = array_values(array_unique([...$own, ...$creatable]));
+		}
+	}
+	return $data;
+};
+
 return [
 
 	/* -------------- Pages --------------*/
@@ -97,45 +117,9 @@ return [
 	'tabs/properties' => __DIR__ . '/../../blueprints/tabs/properties.yml',
 	'tabs/scripts' => __DIR__ . '/../../blueprints/tabs/scripts.yml',
 	'tabs/settings' => __DIR__ . '/../../blueprints/tabs/settings.yml',
-	'tabs/site' => function () {
-		// (with the page types of other plugins that may be created here)
-		$data = \Kirby\Data\Data::read(__DIR__ . '/../../blueprints/tabs/site.yml');
-		$more = pwConfig::pageTypesFor('site');
-		if ($more === []) return $data;
-		foreach ($data['columns'] as &$column) {
-			foreach ($column['sections'] as &$section) {
-				if (($section['type'] ?? null) !== 'pages') continue;
-				$section['templates'] = array_values(array_unique([...($section['templates'] ?? []), ...$more]));
-			}
-		}
-		return $data;
-	},
-	'tabs/structure' => function () {
-		// (with the page types of other plugins that may be created here)
-		$data = \Kirby\Data\Data::read(__DIR__ . '/../../blueprints/tabs/structure.yml');
-		$more = pwConfig::pageTypesFor('category');
-		if ($more === []) return $data;
-		foreach ($data['columns'] as &$column) {
-			foreach ($column['sections'] as &$section) {
-				if (($section['type'] ?? null) !== 'pages') continue;
-				$section['templates'] = array_values(array_unique([...($section['templates'] ?? []), ...$more]));
-			}
-		}
-		return $data;
-	},
-	'tabs/substructure' => function () {
-		// (with the page types of other plugins that may be created here)
-		$data = \Kirby\Data\Data::read(__DIR__ . '/../../blueprints/tabs/substructure.yml');
-		$more = pwConfig::pageTypesFor('subcategory');
-		if ($more === []) return $data;
-		foreach ($data['columns'] as &$column) {
-			foreach ($column['sections'] as &$section) {
-				if (($section['type'] ?? null) !== 'pages') continue;
-				$section['templates'] = array_values(array_unique([...($section['templates'] ?? []), ...$more]));
-			}
-		}
-		return $data;
-	},
+	'tabs/site' => fn () => $pwPageTypes(__DIR__ . '/../../blueprints/tabs/site.yml', 'site'),
+	'tabs/structure' => fn () => $pwPageTypes(__DIR__ . '/../../blueprints/tabs/structure.yml', 'category'),
+	'tabs/substructure' => fn () => $pwPageTypes(__DIR__ . '/../../blueprints/tabs/substructure.yml', 'subcategory'),
 
 	/* -------------- Blocks --------------*/
 	'blocks/pwButtons' => __DIR__ . '/../../blueprints/blocks/buttons/index.yml',
