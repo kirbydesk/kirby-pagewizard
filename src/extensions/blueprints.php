@@ -49,7 +49,9 @@ return [
 	'tabs/content' => function() use ($pwSortBlocks) {
 		$data          = \Kirby\Data\Data::read(__DIR__ . '/../../blueprints/tabs/content.yml');
 		$allBlocks     = pwConfig::projectConfig('blocks');
-		$staticBlocks  = $pwSortBlocks(array_values(array_filter($allBlocks, fn($b) => str_starts_with($b, 'pw'))));
+		// (blocks of other plugins with content of their own: "Dynamic")
+		$dynamic       = array_values(array_intersect(pwConfig::dynamicBlocks(), $allBlocks));
+		$staticBlocks  = $pwSortBlocks(array_values(array_filter($allBlocks, fn($b) => str_starts_with($b, 'pw') && !in_array($b, $dynamic, true))));
 		$projectBlocks = array_values(array_filter($allBlocks, fn($b) => !str_starts_with($b, 'pw')));
 
 		$fieldsets = [];
@@ -69,11 +71,12 @@ return [
 		}
 		if (!empty($allBlocks)) {
 			$hasShared = site()->sharedblocks()->isNotEmpty();
-			if ($hasShared) {
+			$dynamicBlocks = [...($hasShared ? ['pwshared'] : []), ...$pwSortBlocks($dynamic)];
+			if ($dynamicBlocks) {
 				$fieldsets['dynamic-blocks'] = [
 					'label'     => 'pw.fieldsets.dynamic-blocks',
 					'type'      => 'group',
-					'fieldsets' => ['pwshared'],
+					'fieldsets' => $dynamicBlocks,
 				];
 			}
 		}

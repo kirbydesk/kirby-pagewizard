@@ -7,6 +7,24 @@ class pwConfig
 	/** page types of other plugins (pageType()), by template */
 	private static array $pageTypes = [];
 
+	/** blocks of other plugins in the group "Dynamic" (dynamicBlock()) */
+	private static array $dynamicBlocks = [];
+
+	/**
+	 * A block of another plugin that shows content of its own (e.g.
+	 * kirby-newsroom's posts): offered in the group "Dynamic", not with the
+	 * Pagewizard's blocks
+	 */
+	public static function dynamicBlock(string $type): void
+	{
+		self::$dynamicBlocks[$type] = true;
+	}
+
+	public static function dynamicBlocks(): array
+	{
+		return array_keys(self::$dynamicBlocks);
+	}
+
 	/**
 	 * A page type of another plugin (e.g. kirby-newsroom's blog): where it
 	 * may be created – "site" (Website), "category" (in a category) – and
