@@ -9,6 +9,11 @@ if ($file):
 	// focus point picks the section)
 	$crop = ($cover ?? false) || $file->imageCrop()->toBool();
 	$ratio = $file->imageRatio()->value();
+	// (the caller may demand a format, e.g. the gallery's: then cropped)
+	if (!empty($format)):
+		$ratio = $format;
+		$crop  = true;
+	endif;
 
 	// Srcset (Feature 2: responsive file sizes)
 	$srcset = $file->srcset([480, 720, 960, 1280]);
@@ -73,7 +78,9 @@ if ($file):
 	echo '<div'.(empty($radiusStyle) ? '' : ' style="border-radius:inherit"').'>';
 	if ($zoom):
 		$captionText = $file->imageCaption()->isNotEmpty() ? esc($file->imageCaption()->value()) : '';
-		$lightboxId = 'img-' . uniqid();
+		// (the caller may group the images, e.g. a gallery's: one lightbox
+		// to page through)
+		$lightboxId = !empty($lightboxGroup) ? $lightboxGroup : 'img-' . uniqid();
 		echo '<a href="'.$file->url().'" class="glightbox" data-gallery="'.$lightboxId.'" aria-label="'.t('pw.lightbox.open').'"';
 		e(!empty($captionText), ' data-description="'.$captionText.'"');
 		echo '>';
@@ -94,7 +101,8 @@ if ($file):
 	endif;
 	echo '</div>';
 	e(!empty($describedby), '<p id="'.$describedbyId.'" hidden>'.$describedby.'</p>');
-	e($file->imageCaption()->isNotEmpty(), '<figcaption data-field="caption">'.esc($file->imageCaption()->value()).'</figcaption>');
+	// (the caller may leave it to the lightbox, e.g. the gallery)
+	e(empty($noCaption) && $file->imageCaption()->isNotEmpty(), '<figcaption data-field="caption">'.esc($file->imageCaption()->value()).'</figcaption>');
 	echo '</figure>';
 	echo '</div>';
 

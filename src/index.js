@@ -27,7 +27,27 @@ import iconsView from "@/views/icons.vue";
 
 // Render
 panel.plugin("kirbydesk/kirby-pagewizard", {
-  created() {
+  created(app) {
+    // a field's "unless" (beside Kirby's "when", which only knows "equals"):
+    // hidden while a field has this value, or one of these – e.g.
+    // unless: { mediaType: 'gallery' }; fields without it as before
+    const field = app && app.$helper && app.$helper.field;
+    if (field && !field.pwUnless) {
+      const isVisible = field.isVisible;
+      field.isVisible = function (definition, values) {
+        // (the breakpoints' heading handles its own: it hides its rows too)
+        if (definition && definition.unless && values && definition.type !== 'pwbreakpoints') {
+          for (const key in definition.unless) {
+            const value = values[key.toLowerCase()];
+            const off = definition.unless[key];
+            if (Array.isArray(off) ? off.includes(value) : value === off) return false;
+          }
+        }
+        return isVisible.apply(this, arguments);
+      };
+      field.pwUnless = true;
+    }
+
     if (!("BroadcastChannel" in window)) return;
     const bc = new BroadcastChannel(panel.urls.site);
     panel.events.on("model.update", () => {

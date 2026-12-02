@@ -1332,6 +1332,8 @@ class pwConfig
 					foreach ($group['colors'] as $varName => $themes) {
 						if (!is_array($themes)) continue;
 						foreach ($themes as $theme => $themeValue) {
+							// (the variants only, not the colour's label)
+							if (!in_array($theme, ['default', 'variant', 'variant2', 'variant3'], true)) continue;
 							$override = $blockOverrides[$theme][$varName] ?? null;
 							$value = $override !== null && $override !== '' ? $override : $themeValue;
 							// (an empty colour: no var – the block's CSS has its fallback, e.g. the text's colour)
