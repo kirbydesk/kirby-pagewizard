@@ -15,6 +15,17 @@ return [
 			'color'  => fn (?string $color = null) => $color === null ? null : strtolower($color),
 		],
 	],
+	// a choice that is never empty: without a value (blocks from before the
+	// field existed) its start value – shown, valid when required, saved
+	// with the next save
+	'pwchoice' => [
+		'extends'  => 'toggles',
+		'computed' => [
+			'value' => function () {
+				return $this->sanitizeOption($this->value) ?? $this->sanitizeOption($this->default) ?? '';
+			},
+		],
+	],
 	// a heading with its toggles on the right (a column's vertical position)
 	'pwheadtoggles' => [
 		'extends' => 'toggles',

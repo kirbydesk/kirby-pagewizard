@@ -18,12 +18,16 @@
 		'motion'  => $content->mediatype()->value() === 'slideshow' ? $fxValue('effectmotionslideshow') : $fxValue('effectmotion'),
 	];
 
+	// to the block's edges (the caller's): as wide as it goes
+	$mediaSize      = !empty($edge) ? 'fullscreen' : $content->mediasize()->value();
+	$mediaAlignment = !empty($edge) ? 'center' : $content->mediaalignment()->value();
+
 	// Image
 	if ($content->mediatype()->value() === 'image'):
 		snippet('image', array_merge([
 			'file'      => $content->image(),
-			'size'      => $content->mediasize()->value(),
-			'alignment' => $content->mediaalignment()->value(),
+			'size'      => $mediaSize,
+			'alignment' => $mediaAlignment,
 			'effects'   => $effects,
 		], $radiusParams, isset($sizes) ? ['sizes' => $sizes] : []));
 
@@ -31,8 +35,8 @@
 	elseif ($content->mediatype()->value() === 'slideshow'):
 		snippet('images', array_merge([
 			'files'     => $content->slideshow(),
-			'size'      => $content->mediasize()->value(),
-			'alignment' => $content->mediaalignment()->value(),
+			'size'      => $mediaSize,
+			'alignment' => $mediaAlignment,
 			'effects'   => $effects,
 		], $radiusParams, isset($sizes) ? ['sizes' => $sizes] : []));
 
@@ -41,8 +45,8 @@
 		snippet('video', array_merge([
 			'file'      => $content->video(),
 			'url'       => $content->videourl()->value(),
-			'size'      => $content->mediasize()->value(),
-			'alignment' => $content->mediaalignment()->value(),
+			'size'      => $mediaSize,
+			'alignment' => $mediaAlignment,
 			'source'    => $content->videosource()->value(),
 			'effects'   => $effects,
 		], $radiusParams));

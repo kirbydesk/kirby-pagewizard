@@ -1,0 +1,31 @@
+/* DO NOT MODIFY THIS FILE - Override in site/patches/css/kirby-pagewizard/_block-edge.css */
+/*------------------------------------------------------------------------------------------------
+	To the edges: an element of a block after its grid ([data-edge]), over the block's whole
+	width – as wide as the content or, block size full screen, the screen; the grid's width and
+	the side paddings don't apply to it. The block's space below moves below it; the intro's last
+	element keeps its space below, as when the element followed it in the grid.
+------------------------------------------------------------------------------------------------*/
+section[data-block]:has(> [data-edge]) {
+	&[data-padding-bottom] [data-layout="grid-item"] {
+		padding-bottom: 0;
+	}
+	&[data-padding-bottom] [data-layout="grid-item"] > :is([data-field="tagline"], [data-field="heading"], [data-field="textarea"], [data-field="writer"], [data-field="markdown"]):last-child {
+		margin-bottom: var(--pw-space-after);
+	}
+	&[data-padding-bottom="small"] > [data-edge] {
+		padding-bottom: var(--global-padding-bottom-small);
+	}
+	&[data-padding-bottom="large"] > [data-edge] {
+		padding-bottom: var(--global-padding-bottom-large);
+	}
+	/* (no intro: the block's space above it) */
+	> [data-layout="grid"]:not(:has([data-field])) {
+		display: none;
+	}
+	&[data-padding-top="small"] > [data-layout="grid"]:not(:has([data-field])) + [data-edge] {
+		padding-top: var(--global-padding-top-small);
+	}
+	&[data-padding-top="large"] > [data-layout="grid"]:not(:has([data-field])) + [data-edge] {
+		padding-top: var(--global-padding-top-large);
+	}
+}

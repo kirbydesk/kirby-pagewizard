@@ -64,6 +64,8 @@ panel.plugin("kirbydesk/kirby-pagewizard", {
 	fields: {
 		// the pages' blocks field: Kirby's own (the Project Wizard adds to it)
 		pwblocks: { extends: 'k-blocks-field' },
+		// a choice with its start value when empty (pwchoice in fields.php)
+		pwchoice: { extends: 'k-toggles-field' },
 		htmlheadline,
 		pwtext,
 		pweditor,
