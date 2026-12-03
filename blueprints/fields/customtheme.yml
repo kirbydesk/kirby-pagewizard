@@ -6,9 +6,9 @@ default: backgroundcolor
 options:
   - value: backgroundcolor
     text:
-      *: pw.option.backgroundcolor
+      "*": pw.option.backgroundcolor
   - value: backgroundimage
     text:
-      *: pw.option.backgroundimage
+      "*": pw.option.backgroundimage
 help: pw.field.custombackground.help
 width: 1/2

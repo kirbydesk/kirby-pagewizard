@@ -7,19 +7,19 @@ labels: false
 options:
   - value: left
     text:
-      *: pw.option.left
+      "*": pw.option.left
     icon: align-left
   - value: right
     text:
-      *: pw.option.right
+      "*": pw.option.right
     icon: align-right
   - value: top
     text:
-      *: pw.option.top
+      "*": pw.option.top
     icon: text-top
   - value: bottom
     text:
-      *: pw.option.bottom
+      "*": pw.option.bottom
     icon: text-bottom
 help: pw.field.overlay-position.help
 width: 1/2

@@ -6,15 +6,15 @@ default: "default"
 options:
   - value: default
     text:
-      *: pw.option.default
+      "*": pw.option.default
   - value: variant
     text:
-      *: pw.option.variant
+      "*": pw.option.variant
   - value: variant2
     text:
-      *: pw.option.variant2
+      "*": pw.option.variant2
   - value: variant3
     text:
-      *: pw.option.variant3
+      "*": pw.option.variant3
 help: pw.field.button-style.help
 width: 1/3

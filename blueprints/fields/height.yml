@@ -6,18 +6,18 @@ default: small
 options:
   - value: auto
     text:
-      *: pw.option.auto
+      "*": pw.option.auto
   - value: small
     text:
-      *: "25%"
+      "*": "25%"
   - value: medium
     text:
-      *: "50%"
+      "*": "50%"
   - value: large
     text:
-      *: "75%"
+      "*": "75%"
   - value: fullscreen
     text:
-      *: "100%"
+      "*": "100%"
 help: pw.field.height.help
 width: 1/2

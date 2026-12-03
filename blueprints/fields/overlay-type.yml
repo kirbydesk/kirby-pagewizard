@@ -4,9 +4,9 @@ type: toggles
 options:
   - value: solid
     text:
-      *: pw.option.solid
+      "*": pw.option.solid
   - value: gradient
     text:
-      *: pw.option.gradient
+      "*": pw.option.gradient
 help: pw.field.overlay-type.help
 width: 1/3

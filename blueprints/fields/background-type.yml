@@ -4,15 +4,15 @@ required: true
 options:
   - value: color
     text:
-      *: pw.option.color
+      "*": pw.option.color
     icon: palette
   - value: image
     text:
-      *: pw.option.image
+      "*": pw.option.image
     icon: image
   - value: video
     text:
-      *: pw.option.video
+      "*": pw.option.video
     icon: video
 help: pw.field.background-type.help
 width: 1/2

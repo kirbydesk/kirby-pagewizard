@@ -7,12 +7,12 @@ default:
 options:
   - value: noindex
     text:
-      *: pw.option.noindex
+      "*": pw.option.noindex
   - value: nofollow
     text:
-      *: pw.option.nofollow
+      "*": pw.option.nofollow
   - value: noarchive
     text:
-      *: pw.option.noarchive
+      "*": pw.option.noarchive
 search: false
 help: pw.field.seo-robots.help

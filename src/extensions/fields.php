@@ -1,5 +1,27 @@
 <?php
 
+// Kirby 6: the field types as classes (helpers/fields/v6.php), "toggles"
+// with "unless"
+if (version_compare(Kirby::version(), '6', '>=')) {
+	require_once __DIR__ . '/../helpers/fields/v6.php';
+	return [
+		'pwblocks'      => PwblocksField::class,
+		'toggles'       => PwTogglesField::class,
+		'pwoverlay'     => PwoverlayField::class,
+		'pwchoice'      => PwchoiceField::class,
+		'pwheadtoggles' => PwheadtogglesField::class,
+		'pwbreakpoints' => PwbreakpointsField::class,
+		'headline'      => PwheadlineField::class,
+		'htmlheadline'  => PwhtmlheadlineField::class,
+		'line'          => PwlineField::class,
+		'pwtext'        => PwtextField::class,
+		'pweditor'      => PweditorField::class,
+		'pwalign'       => PwalignField::class,
+		'pwicon'        => PwiconField::class,
+		'pwsharedname'  => PwsharednameField::class,
+	];
+}
+
 return [
 	// the pages' blocks field: Kirby's own, as a type of its own
 	'pwblocks' => PwblocksField::class,

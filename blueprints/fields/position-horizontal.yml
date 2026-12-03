@@ -6,15 +6,15 @@ required: true
 options:
   - value: left
     text:
-      *: pw.option.left
+      "*": pw.option.left
     icon: text-left
   - value: center
     text:
-      *: pw.option.center
+      "*": pw.option.center
     icon: text-center
   - value: right
     text:
-      *: pw.option.right
+      "*": pw.option.right
     icon: text-right
 help: pw.field.position-horizontal.help
 width: 1/2

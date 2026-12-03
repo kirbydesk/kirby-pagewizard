@@ -6,15 +6,15 @@ required: true
 options:
   - value: top
     text:
-      *: pw.option.top
+      "*": pw.option.top
     icon: text-top
   - value: middle
     text:
-      *: pw.option.middle
+      "*": pw.option.middle
     icon: text-middle
   - value: bottom
     text:
-      *: pw.option.bottom
+      "*": pw.option.bottom
     icon: text-bottom
 help: pw.field.position-vertical.help
 width: 1/2

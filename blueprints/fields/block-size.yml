@@ -6,8 +6,8 @@ width: 1/2
 options:
   - value: content
     text:
-      *: pw.option.content
+      "*": pw.option.content
   - value: fullscreen
     text:
-      *: pw.option.fullscreen
+      "*": pw.option.fullscreen
 help: pw.field.block-size.help

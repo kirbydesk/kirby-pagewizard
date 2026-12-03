@@ -4,7 +4,7 @@ width: 1/4
 options:
   - value: "small"
     text:
-      *: pw.option.small
+      "*": pw.option.small
   - value: "large"
     text:
-      *: pw.option.large
+      "*": pw.option.large

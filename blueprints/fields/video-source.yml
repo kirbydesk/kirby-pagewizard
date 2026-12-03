@@ -6,9 +6,9 @@ default: internal
 options:
   - value: internal
     text:
-      *: pw.option.internal
+      "*": pw.option.internal
   - value: external
     text:
-      *: pw.option.external
+      "*": pw.option.external
 help: pw.field.video-source.help
 width: 1/3

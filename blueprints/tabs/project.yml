@@ -53,11 +53,11 @@ columns:
                 options:
                   - value: left
                     text:
-                      *: pw.option.left
+                      "*": pw.option.left
                     icon: text-left
                   - value: right
                     text:
-                      *: pw.option.right
+                      "*": pw.option.right
                     icon: text-right
                 help: pw.field.address.position.help
           socialmedia:
@@ -119,8 +119,8 @@ columns:
                 options:
                   - value: addressblock
                     text:
-                      *: pw.option.addressblock
+                      "*": pw.option.addressblock
                   - value: footerbottom
                     text:
-                      *: pw.option.footerbottom
+                      "*": pw.option.footerbottom
                 help: pw.field.socialmedia.position.help
