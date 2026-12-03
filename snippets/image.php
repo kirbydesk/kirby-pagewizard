@@ -49,13 +49,14 @@ if ($file):
 	// link in a link)
 	$zoom = empty($noZoom) && (!empty($forceZoom) || $file->imageZoom()->toBool());
 	// the magnifier: in the corner or, on hover, large in the middle (the
-	// picture dimmed or not) – Project Wizard › Elements › Media › Zoom icon
+	// picture dimmed or not), or hidden everywhere – Project Wizard ›
+	// Elements › Media › Zoom icon
 	static $zoomLook = null;
 	if ($zoomLook === null):
 		$zoomVars  = pwConfig::readJson(pwConfig::pluginDir() . '/config/elements.json')['media']['vars'] ?? [];
 		$zoomOwn   = pwConfig::projectOverride('elements')['global'] ?? [];
 		$zoomPick  = fn (string $name, array $allowed) => in_array($v = $zoomOwn[$name] ?? $zoomVars[$name]['value'] ?? $allowed[0], $allowed, true) ? $v : $allowed[0];
-		$zoomLook  = ['display' => $zoomPick('image-zoom-display', ['corner', 'hover']), 'dim' => $zoomPick('image-zoom-dim', ['on', 'off']) === 'on'];
+		$zoomLook  = ['display' => $zoomPick('image-zoom-display', ['corner', 'hover', 'hidden']), 'dim' => $zoomPick('image-zoom-dim', ['on', 'off']) === 'on'];
 	endif;
 
 	// Radius
@@ -114,8 +115,8 @@ if ($file):
 	e(!$isInformative, ' role="presentation"');
 	e($crop, ' style="object-position:'.$focus.'"');
 	echo ' loading="lazy">';
+	e($zoom && $zoomLook['display'] !== 'hidden', '<span class="zoom-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>');
 	if ($zoom):
-		echo '<span class="zoom-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>';
 		echo '</a>';
 	endif;
 	echo '</div>';

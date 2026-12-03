@@ -1428,7 +1428,8 @@
 				"value": "corner",
 				"options": [
 					"corner",
-					"hover"
+					"hover",
+					"hidden"
 				]
 			},
 			"image-zoom-dim": {
