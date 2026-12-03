@@ -1424,6 +1424,20 @@
 					"pw.option.bottom-right"
 				]
 			},
+			"image-zoom-display": {
+				"value": "corner",
+				"options": [
+					"corner",
+					"hover"
+				]
+			},
+			"image-zoom-dim": {
+				"value": "on",
+				"options": [
+					"on",
+					"off"
+				]
+			},
 			"media-spacing": {
 				"value": "2rem",
 				"unit": "rem",

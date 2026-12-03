@@ -47,7 +47,16 @@ if ($file):
 
 	// Zoom (the caller may forbid it – e.g. an image inside a link: no
 	// link in a link)
-	$zoom = empty($noZoom) && $file->imageZoom()->toBool();
+	$zoom = empty($noZoom) && (!empty($forceZoom) || $file->imageZoom()->toBool());
+	// the magnifier: in the corner or, on hover, large in the middle (the
+	// picture dimmed or not) – Project Wizard › Elements › Media › Zoom icon
+	static $zoomLook = null;
+	if ($zoomLook === null):
+		$zoomVars  = pwConfig::readJson(pwConfig::pluginDir() . '/config/elements.json')['media']['vars'] ?? [];
+		$zoomOwn   = pwConfig::projectOverride('elements')['global'] ?? [];
+		$zoomPick  = fn (string $name, array $allowed) => in_array($v = $zoomOwn[$name] ?? $zoomVars[$name]['value'] ?? $allowed[0], $allowed, true) ? $v : $allowed[0];
+		$zoomLook  = ['display' => $zoomPick('image-zoom-display', ['corner', 'hover']), 'dim' => $zoomPick('image-zoom-dim', ['on', 'off']) === 'on'];
+	endif;
 
 	// Radius
 	// clip-path and isolation: browsers sometimes lose the overflow clip of a video or image layer while
@@ -72,7 +81,8 @@ if ($file):
 	echo '<figure';
 	e($crop, ' data-crop="cover"');
 	e(!empty($ratio) && $ratio !== 'auto', ' data-ratio="'.$ratio.'"');
-	e($zoom, ' data-zoom');
+	e($zoom, ' data-zoom="' . $zoomLook['display'] . '"');
+	e($zoom && $zoomLook['display'] === 'hover' && $zoomLook['dim'], ' data-zoom-dim');
 	e(!empty($radiusStyle), ' style="'.$radiusStyle.'"');
 	echo '>';
 	echo '<div'.(empty($radiusStyle) ? '' : ' style="border-radius:inherit"').'>';

@@ -51,6 +51,48 @@ figure[data-zoom] {
 	}
 }
 
+/* the magnifier on hover: large in the middle, the picture dimmed if set
+   (touchscreens: no hover – in the corner as always) */
+@media (hover: hover) {
+	figure[data-zoom="hover"] > div {
+		.zoom-icon {
+			top: 50%;
+			left: 50%;
+			right: auto;
+			bottom: auto;
+			padding: 0.9rem;
+			border-radius: 50%;
+			opacity: 0;
+			transform: translate(-50%, -50%) scale(0.9);
+			transition: opacity 0.2s ease, transform 0.2s ease;
+
+			svg { width: 1.5rem; height: 1.5rem; }
+		}
+		&:hover .zoom-icon,
+		&:has(a:focus-visible) .zoom-icon {
+			opacity: 1;
+			transform: translate(-50%, -50%) scale(1);
+		}
+	}
+	figure[data-zoom="hover"][data-zoom-dim] > div {
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background: rgba(0, 0, 0, 0.28);
+			opacity: 0;
+			transition: opacity 0.2s ease;
+			pointer-events: none;
+		}
+		&:hover::after,
+		&:has(a:focus-visible)::after { opacity: 1; }
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	figure[data-zoom="hover"] > div .zoom-icon,
+	figure[data-zoom="hover"] > div::after { transition: none; }
+}
+
 /*------------------------------------------------------------------------------------------------
 	GLightbox Overrides
 ------------------------------------------------------------------------------------------------*/
