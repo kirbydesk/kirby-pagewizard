@@ -302,3 +302,8 @@ span.tag.screensize {
 .pwPreview .pwText :is(p, ul, ol) + :is(p, ul, ol) {
 	margin-top: 0.5em;
 }
+
+/* Kirby: the hidden input of a toggles field sits at its toggle, not at the
+   drawer's form – else focusing it (a click after scrolling in a long
+   drawer) moved the whole drawer up (WebKit) */
+.k-drawer .k-toggles-input li { position: relative; }
