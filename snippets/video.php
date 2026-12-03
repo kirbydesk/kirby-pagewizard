@@ -1,5 +1,10 @@
 <?php
 
+// Effects (the caller's): appear only
+$fxAppear = (string) ((is_array($effects ?? null) ? $effects : [])['appear'] ?? '');
+$fxAttrs  = $fxAppear !== '' && $fxAppear !== 'none' ? ' data-fx-appear="' . esc($fxAppear, 'attr') . '"' : '';
+
+
 // Radius
 // clip-path and isolation: browsers sometimes lose the overflow clip of a video or image layer while
 // scrolling (e.g. under a fixed header) – the square inside then shows. The inner div takes the radius too.
@@ -69,7 +74,7 @@ if ($source === 'internal'):
 		if ($radiusValue === 'round') $ratio = '1/1';
 
 		// Output
-		echo '<div data-field="video" data-size="'.$size.'" data-align="'.$alignment.'">';
+		echo '<div data-field="video" data-size="'.$size.'" data-align="'.$alignment.'"'.$fxAttrs.'>';
 		echo '<figure';
 		e(!empty($ratio), ' data-ratio="'.$ratio.'"');
 		e(!empty($radiusStyle), ' style="'.$radiusStyle.'"');
@@ -116,7 +121,7 @@ elseif ($source === 'external' && !empty($url)):
 
 	if ($embedUrl):
 		$externalRatio = $radiusValue === 'round' ? '1/1' : '16/9';
-		echo '<div data-field="video" data-size="'.$size.'" data-align="'.$alignment.'">';
+		echo '<div data-field="video" data-size="'.$size.'" data-align="'.$alignment.'"'.$fxAttrs.'>';
 		echo '<figure data-ratio="'.$externalRatio.'"';
 		e(!empty($radiusStyle), ' style="'.$radiusStyle.'"');
 		echo '>';

@@ -76,8 +76,17 @@ if ($file):
 		$radiusStyle = "border-radius:{$tl} {$tr} {$br} {$bl};overflow:hidden;clip-path:inset(0 round {$tl} {$tr} {$br} {$bl});isolation:isolate;";
 	}
 
+	// Effects (the caller's: appear, hover, caption on hover, motion – see
+	// media-effects.css and 06_effects.js); none, off: no attribute
+	$fx = is_array($effects ?? null) ? $effects : [];
+	$fxAttrs = '';
+	foreach (['appear', 'hover', 'caption', 'motion', 'lightbox'] as $fxKey):
+		$fxValue = (string) ($fx[$fxKey] ?? '');
+		if ($fxValue !== '' && $fxValue !== 'none' && $fxValue !== 'off') $fxAttrs .= ' data-fx-' . $fxKey . '="' . esc($fxValue, 'attr') . '"';
+	endforeach;
+
 	// Output
-	echo '<div data-field="image" data-size="'.$size.'" data-align="'.$alignment.'">';
+	echo '<div data-field="image" data-size="'.$size.'" data-align="'.$alignment.'"'.$fxAttrs.'>';
 	echo '<figure';
 	e($crop, ' data-crop="cover"');
 	e(!empty($ratio) && $ratio !== 'auto', ' data-ratio="'.$ratio.'"');
@@ -120,7 +129,9 @@ if ($file):
 	if ($zoom):
 		static $lightboxLoaded = false;
 		if (!$lightboxLoaded):
-			echo '<script defer>document.addEventListener("DOMContentLoaded",function(){GLightbox({selector:".glightbox",touchNavigation:false,loop:false,draggable:false,closeOnOutsideClick:true,zoomable:false,openEffect:"fade",closeEffect:"fade"})});</script>';
+			// (the own large view of site.min.js – 07_lightbox.js; a site
+			// built before it: GLightbox as before)
+			echo '<script defer>document.addEventListener("DOMContentLoaded",function(){if(!window.pwLightbox&&window.GLightbox)GLightbox({selector:".glightbox",touchNavigation:false,loop:false,draggable:false,closeOnOutsideClick:true,zoomable:false,openEffect:"fade",closeEffect:"fade"})});</script>';
 			$lightboxLoaded = true;
 		endif;
 	endif;

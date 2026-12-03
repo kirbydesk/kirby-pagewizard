@@ -1,0 +1,140 @@
+/* DO NOT MODIFY THIS FILE - Override in site/patches/css/kirby-pagewizard/_media-lightbox.css */
+/*------------------------------------------------------------------------------------------------
+	The large view (07_lightbox.js): dark, the image fitted, its caption below, arrows at the
+	sides; sliding pages and thumbnails as the media's effects set them.
+------------------------------------------------------------------------------------------------*/
+
+html.pwlb-open { overflow: hidden; }
+
+.pwlb {
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+	background: rgba(0, 0, 0, 0.9);
+	color: #fff;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+	touch-action: pan-y;
+	user-select: none;
+}
+.pwlb.is-shown { opacity: 1; }
+.pwlb[hidden] { display: none; }
+
+.pwlb-stage {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	padding: 4rem 0 5rem;
+}
+.pwlb.has-thumbs .pwlb-stage { padding-bottom: 9rem; }
+.pwlb-track { display: flex; height: 100%; transition: transform 0.45s cubic-bezier(.2, .7, .2, 1); }
+.pwlb-track.no-anim { transition: none; }
+.pwlb-slide {
+	flex: 0 0 100%;
+	height: 100%;
+	margin: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+/* sliding: the side space in each slide (the neighbours stay out of view) */
+.pwlb.is-swipe .pwlb-stage { padding-left: 0; padding-right: 0; }
+.pwlb-slide { padding: 0 max(4rem, env(safe-area-inset-right, 0px)) 0 max(4rem, env(safe-area-inset-left, 0px)); }
+@media (max-width: 640px) {
+	.pwlb-slide { padding: 0 0.75rem; }
+}
+.pwlb-slide img {
+	max-width: 100%;
+	max-height: 100%;
+	width: auto;
+	height: auto;
+	border-radius: 6px;
+	-webkit-user-drag: none;
+}
+.pwlb-slide.is-fading img { animation: pwlb-fade 0.25s ease both; }
+.pwlb.is-growing .pwlb-slide img { visibility: hidden; }
+
+/* the picture flying from the thumbnail into place (and back) */
+.pwlb-fly {
+	position: fixed;
+	z-index: 10000;
+	object-fit: cover;
+	pointer-events: none;
+	transition: left 0.42s cubic-bezier(.2, .7, .2, 1), top 0.42s cubic-bezier(.2, .7, .2, 1), width 0.42s cubic-bezier(.2, .7, .2, 1), height 0.42s cubic-bezier(.2, .7, .2, 1), border-radius 0.42s ease;
+}
+
+.pwlb-cap {
+	position: absolute;
+	left: 1rem;
+	right: 1rem;
+	bottom: 1.5rem;
+	margin: 0;
+	text-align: center;
+	font-size: 0.95rem;
+	line-height: 1.4;
+	color: #fff;
+}
+.pwlb.has-thumbs .pwlb-cap { bottom: 6.5rem; }
+
+.pwlb-btn {
+	position: absolute;
+	display: grid;
+	place-items: center;
+	width: 3rem;
+	height: 3rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.35);
+	color: #fff;
+	cursor: pointer;
+}
+.pwlb-btn svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pwlb-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.pwlb-btn[hidden] { display: none; }
+.pwlb-prev { left: max(0.75rem, env(safe-area-inset-left, 0px)); top: 50%; transform: translateY(-50%); }
+.pwlb-next { right: max(0.75rem, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); }
+.pwlb-close { top: max(0.75rem, env(safe-area-inset-top, 0px)); right: max(0.75rem, env(safe-area-inset-right, 0px)); }
+.pwlb.is-single .pwlb-prev,
+.pwlb.is-single .pwlb-next { display: none; }
+@media (max-width: 640px) {
+	/* phones: swiping; the arrows smaller at the bottom corners */
+	.pwlb-prev, .pwlb-next { top: auto; bottom: max(0.75rem, env(safe-area-inset-bottom, 0px)); transform: none; width: 2.5rem; height: 2.5rem; }
+	.pwlb.has-thumbs .pwlb-prev, .pwlb.has-thumbs .pwlb-next { display: none; }
+}
+
+.pwlb-thumbs {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+	display: flex;
+	gap: 6px;
+	justify-content: safe center;
+	overflow-x: auto;
+	padding: 4px 1rem;
+	scrollbar-width: none;
+}
+.pwlb-thumbs:empty { display: none; }
+.pwlb-thumb {
+	flex: 0 0 4.5rem;
+	height: 3.25rem;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	overflow: hidden;
+	opacity: 0.45;
+	cursor: pointer;
+	background: none;
+	transition: opacity 0.2s ease;
+}
+.pwlb-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pwlb-thumb[aria-current] { opacity: 1; outline: 2px solid #fff; outline-offset: 2px; }
+.pwlb-thumb:focus-visible { outline: 2px solid #fff; outline-offset: 2px; opacity: 1; }
+
+@keyframes pwlb-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+	.pwlb, .pwlb-track, .pwlb-fly, .pwlb-thumb { transition: none; }
+	.pwlb-slide.is-fading img { animation: none; }
+}

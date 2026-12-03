@@ -1,0 +1,90 @@
+/* DO NOT MODIFY THIS FILE - Override in site/patches/css/kirby-pagewizard/_media-effects.css */
+/*------------------------------------------------------------------------------------------------
+	Media effects (a block's tab "Effects", set by the caller of the image, slideshow and video
+	snippets): appear, hover, caption on hover, motion. The script (06_effects.js) marks the page
+	(html.fx-js) and each element once it is in view (.fx-in) – without the script everything
+	simply shows. Nothing moves with "reduce motion".
+------------------------------------------------------------------------------------------------*/
+
+@media (prefers-reduced-motion: no-preference) {
+
+	/* -------------- Appear: hidden until in view --------------*/
+	.fx-js [data-fx-appear]:not(.fx-in) { opacity: 0; }
+
+	[data-fx-appear="fade"].fx-in {
+		animation: fx-fade 0.7s cubic-bezier(.2, .7, .2, 1) backwards;
+		animation-delay: var(--fx-delay, 0ms);
+	}
+	[data-fx-appear="focus"].fx-in {
+		animation: fx-show 0.9s ease-out backwards;
+		animation-delay: var(--fx-delay, 0ms);
+
+		img { animation: fx-sharpen 0.9s ease-out backwards; animation-delay: var(--fx-delay, 0ms); }
+	}
+	[data-fx-appear="reveal"].fx-in {
+		animation: fx-reveal 0.9s cubic-bezier(.6, 0, .2, 1) backwards;
+		animation-delay: var(--fx-delay, 0ms);
+	}
+
+	/* -------------- Motion --------------*/
+	/* the camera move: slowly zooming and panning while it shows (an image,
+	   each slide of a slideshow) */
+	[data-fx-motion="kenburns"] figure > div,
+	[data-fx-motion="kenburns"] .swiper-slide { overflow: hidden; }
+	[data-fx-motion="kenburns"] figure > div img,
+	[data-fx-motion="kenburns"] .swiper-slide img {
+		animation: fx-kenburns 16s ease-in-out infinite alternate;
+	}
+	/* parallax: the image a little larger, moved while scrolling (--fx-py) */
+	[data-fx-motion="parallax"] figure > div { overflow: hidden; }
+	[data-fx-motion="parallax"] figure > div img {
+		transform: translateY(var(--fx-py, 0)) scale(1.22);
+		will-change: transform;
+	}
+}
+
+/* -------------- Hover (devices with a mouse only) --------------*/
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	[data-fx-hover] figure > div { overflow: hidden; }
+
+	/* zoom: the image grows a little within its frame */
+	[data-fx-hover="zoom"] figure > div img { transition: transform 0.5s cubic-bezier(.2, .7, .2, 1); }
+	[data-fx-hover="zoom"] figure:hover > div img,
+	[data-fx-hover="zoom"] figure:has(a:focus-visible) > div img { transform: scale(1.05); }
+
+	/* tilt: towards the pointer (the script sets the rotation) */
+	[data-fx-hover="tilt"] figure { transition: transform 0.25s ease-out; will-change: transform; }
+}
+@media (hover: hover) {
+	/* black and white to colour (also with "reduce motion": no movement) */
+	[data-fx-hover="gray"] figure > div img { filter: grayscale(1); transition: filter 0.5s ease; }
+	[data-fx-hover="gray"] figure:hover > div img,
+	[data-fx-hover="gray"] figure:has(a:focus-visible) > div img { filter: none; }
+
+	/* the caption on hover: over the image, sliding in from below
+	   (touchscreens: below the image as always) */
+	[data-fx-caption] figure { position: relative; }
+	/* (white on the shade, whatever the caption's colour of the variant) */
+	[data-fx-caption][data-field] figure > figcaption[data-field="caption"] {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 1;
+		margin: 0;
+		padding: 2rem 1rem 0.75rem;
+		color: #fff;
+		background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+		transform: translateY(100%);
+		transition: transform 0.35s cubic-bezier(.2, .7, .2, 1);
+		pointer-events: none;
+	}
+	[data-fx-caption][data-field] figure:hover > figcaption[data-field="caption"],
+	[data-fx-caption][data-field] figure:has(a:focus-visible) > figcaption[data-field="caption"] { transform: none; }
+}
+
+@keyframes fx-fade { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes fx-show { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fx-sharpen { from { transform: scale(1.12); filter: blur(10px); } to { transform: none; filter: none; } }
+@keyframes fx-reveal { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes fx-kenburns { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.15) translate(-3%, -2%); } }

@@ -30,8 +30,16 @@ if ($images && $images->count() > 0):
 		$radiusStyle = "border-radius:{$tl} {$tr} {$br} {$bl};overflow:hidden;clip-path:inset(0 round {$tl} {$tr} {$br} {$bl});isolation:isolate;";
 	}
 
+	// Effects (the caller's): appear, the camera move on each slide
+	$fx = is_array($effects ?? null) ? $effects : [];
+	$fxAttrs = '';
+	foreach (['appear', 'motion'] as $fxKey):
+		$fxValue = (string) ($fx[$fxKey] ?? '');
+		if ($fxValue !== '' && $fxValue !== 'none' && $fxValue !== 'off') $fxAttrs .= ' data-fx-' . $fxKey . '="' . esc($fxValue, 'attr') . '"';
+	endforeach;
+
 	// Container
-	echo '<div data-field="slideshow" data-size="'.$size.'" data-align="'.$alignment.'">';
+	echo '<div data-field="slideshow" data-size="'.$size.'" data-align="'.$alignment.'"'.$fxAttrs.'>';
 	echo '<figure';
 	e($crop, ' data-crop="cover"');
 	e(!empty($ratio), ' data-ratio="'.$ratio.'"');
