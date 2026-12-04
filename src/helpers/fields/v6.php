@@ -146,11 +146,22 @@ class PweditorField extends TextField
 	#[Prop] protected mixed $sizeOptions = null;
 	#[Prop] protected string|null $defaultMode = null;
 	#[Prop] protected string|null $fieldHelp = null;
+	// the writer's own choice (Project Wizard › the block's settings)
+	#[Prop] protected mixed $writerHeadings = null;
+	#[Prop] protected mixed $writerMarks = null;
+	#[Prop] protected mixed $writerModes = null;
+	#[Prop] protected mixed $writerNodes = null;
+	#[Prop] protected mixed $writerToolbar = null;
 }
 
 class PwalignField extends TextField
 {
 	use PwUnless;
+
+	#[Prop] protected string|null $align = null;
+	#[Prop] protected mixed $alignOptions = null;
+	// (shown before the next field has an item, e.g. the media's alignment)
+	#[Prop] protected bool $alwaysVisible = false;
 
 	protected string $value = 'left';
 }

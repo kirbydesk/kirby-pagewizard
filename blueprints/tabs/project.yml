@@ -109,7 +109,7 @@ columns:
                 help: https://xing.com/
               youtube:
                 type: url
-                placehhttps://youtube.com/@older: https://youtube.com/@{{ site.title }}
+                placeholder: https://youtube.com/@{{ site.title }}
                 help: https://youtube.com/
               socialmediaPosition:
                 type: toggles

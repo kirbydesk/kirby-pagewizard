@@ -2,8 +2,8 @@
 label: pw.field.seo-robots
 type: multiselect
 default:
-  noindex
-  nofollow
+  - noindex
+  - nofollow
 options:
   - value: noindex
     text:

@@ -9,7 +9,7 @@
       @click="go"
     >
       <svg aria-hidden="true" class="k-icon">
-        <use :xlink:href="'#icon-' + icon"></use>
+        <use :href="iconHref(icon)"></use>
       </svg>
       {{ value }}
       <span v-if="layout">({{ layout }})</span>
@@ -17,6 +17,8 @@
   </div>
 </template>
 <script>
+import { iconHref } from './option-display.js';
+
 export default {
   props: {
     value: String,
@@ -26,6 +28,7 @@ export default {
     design: String
   },
   methods: {
+    iconHref,
     go(event) {
       if (!this.design) return;
       event.stopPropagation();

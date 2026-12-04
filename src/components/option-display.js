@@ -39,12 +39,20 @@ export function hasIcon(type, value) {
 	return ['level', 'textbackground', 'multiline', 'flourish', 'leadline', 'leadlinestyle'].includes(type);
 }
 
+// an icon's address: Kirby 5 has all icons in the page, Kirby 6 only the
+// plugins' – its own from its icon file (as k-icon does)
+export function iconHref(name) {
+	const panel = window.panel || {};
+	const own = panel.plugins && panel.plugins.icons && panel.plugins.icons[name] !== undefined;
+	return panel.urls && panel.urls.icons && !own ? panel.urls.icons + '#icon-' + name : '#icon-' + name;
+}
+
 // the icon's svg content
 export function iconHtml(type, value) {
 	if (PATHS[type]) return PATHS[type][value] || PATHS[type].disabled;
 	// Kirby's sprite: text-left …, h1 …; "div" (no heading element) its own
 	const name = type === 'align' ? 'text-' + value : (value === 'div' ? 'pw-level-div' : value);
-	return '<use href="#icon-' + name + '"></use>';
+	return '<use href="' + iconHref(name) + '"></use>';
 }
 
 // the text (t: the panel's translate function); the size steps of texts

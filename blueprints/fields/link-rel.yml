@@ -2,9 +2,9 @@
 label: pw.field.link-rel
 type: multiselect
 default:
-  noopener
-  noreferrer
-  nofollow
+  - noopener
+  - noreferrer
+  - nofollow
 options:
   - value: noopener
     text:

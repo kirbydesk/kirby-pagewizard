@@ -4,6 +4,10 @@ import pwFieldToolbar from '@/components/field-toolbar.vue';
 // field stays invisible, its dropdown – the content fields' shared one, with
 // Kirby's arrow – sits in the header of that next field.
 export default {
+	// (declared: Vue 3 would also pass a parent's @input on to the root
+	// element as a DOM listener – the textarea's own input event then)
+	emits: ['input'],
+	components: { pwFieldToolbar },
 	props: {
 		value: String,
 		align: { type: String, default: 'left' },
@@ -13,7 +17,6 @@ export default {
 	data() {
 		return {
 			current: this.value || this.align,
-			toolbar: null,
 			container: null,
 			_observer: null,
 			_nextColumn: null,
@@ -22,7 +25,6 @@ export default {
 	watch: {
 		value(v) {
 			this.current = v || this.align;
-			if (this.toolbar) this.toolbar.items = this.toolbarItems();
 		}
 	},
 	mounted() {
@@ -37,24 +39,9 @@ export default {
 			const header = nextColumn?.querySelector('.k-field-header');
 			if (!header) return;
 
-			this.container = document.createElement('span');
-			this.container.className = 'pw-align-btn';
-			this.container.style.cssText = 'position:relative;display:flex;align-items:center;';
-
-			// the shared dropdown, mounted into the other field's header
-			const Vue = this.$options._base;
-			const self = this;
-			this.toolbar = new Vue({
-				parent: this,
-				data: { items: this.toolbarItems() },
-				render(h) {
-					return h(pwFieldToolbar, {
-						props: { items: this.items },
-						on: { input: ({ value }) => self.select(value) },
-					});
-				},
-			}).$mount();
-			this.container.appendChild(this.toolbar.$el);
+			// the shared dropdown (rendered here, see the template), moved into
+			// the other field's header
+			this.container = this.$refs.box;
 
 			// Insert inside the same action group as the Add/options buttons
 			const existingBtn = header.querySelector('.k-button');
@@ -86,16 +73,18 @@ export default {
 		toolbarItems() {
 			return [{ key: 'align', value: this.current || 'left', options: this.alignOptions }];
 		},
+		onToolbar(event) {
+			this.select(event.value);
+		},
 		select(opt) {
 			this.current = opt;
-			if (this.toolbar) this.toolbar.items = this.toolbarItems();
 			this.$emit('input', opt);
 		}
 	},
 	beforeDestroy() {
 		if (this._observer) this._observer.disconnect();
-		if (this.toolbar) this.toolbar.$destroy();
 		if (this.container) this.container.remove();
 	},
-	template: '<div style="display:none"></div>'
+	// (the dropdown here first – mounted() moves it into the next field's header)
+	template: '<div style="display:none"><span ref="box" class="pw-align-btn" style="position:relative;display:flex;align-items:center;"><pw-field-toolbar :items="toolbarItems()" @input="onToolbar" /></span></div>'
 };

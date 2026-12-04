@@ -2,6 +2,9 @@
 type: toggle
 width: 1/4
 default: false
+# (the key on a line of its own: so Kirby 5 and Kirby 6 read it alike)
 text:
-  - *: pw.option.disabled
-  - *: pw.option.enabled
+  -
+    "*": pw.option.disabled
+  -
+    "*": pw.option.enabled

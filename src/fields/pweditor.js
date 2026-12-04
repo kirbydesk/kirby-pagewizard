@@ -1,4 +1,7 @@
 export default {
+	// (declared: Vue 3 would also pass a parent's @input on to the root
+	// element as a DOM listener – the textarea's own input event then)
+	emits: ['input'],
 	props: {
 		value: String,
 		label:       String,

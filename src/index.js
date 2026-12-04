@@ -24,9 +24,12 @@ import pwheadtoggles from "@/fields/pwheadtoggles.vue";
 
 // Views
 import iconsView from "@/views/icons.vue";
+import compat from './compat.js';
 
 // Render
 panel.plugin("kirbydesk/kirby-pagewizard", {
+  // Vue 2's $set/$delete and hooks on Vue 3 (Kirby 6)
+  use: [compat],
   created(app) {
     // a field's "unless" (beside Kirby's "when", which only knows "equals"):
     // hidden while a field has this value, or one of these – e.g.

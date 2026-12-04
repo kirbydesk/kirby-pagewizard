@@ -3,6 +3,31 @@
 /* -------------- API Routes --------------*/
 return [
 	'routes' => [
+		/* -------------- Files of the block previews (Kirby 6) --------------*/
+		// Kirby 6 gives a files field's value as IDs only, Kirby 5 as files:
+		// the files as Kirby 5 gives them (the previews' URL, link, thumbnail)
+		[
+			'pattern' => 'pagewizard/files',
+			'method'  => 'GET',
+			'action'  => function () {
+				$files = [];
+				foreach (Kirby\Toolkit\Str::split((string) kirby()->request()->get('ids', '')) as $id) {
+					$file = kirby()->file($id);
+					if ($file === null || $file->isListable() === false) continue;
+					$image = $file->type() === 'image' ? ['url' => $file->thumb(['width' => 1024])->url(), 'srcset' => $file->srcset([400, 800, 1200, 1600])] : null;
+					$files[$id] = [
+						'id'       => $file->id(),
+						'uuid'     => $file->uuid()?->toString(),
+						'filename' => $file->filename(),
+						'type'     => $file->type(),
+						'url'      => $file->url(),
+						'link'     => $file->panel()->url(true),
+						'image'    => $image,
+					];
+				}
+				return $files;
+			}
+		],
 		/* -------------- API keys of the AI plugins (.env) — admins only --------------*/
 		[
 			'pattern' => 'pagewizard/secrets',

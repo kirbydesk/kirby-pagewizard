@@ -1,11 +1,17 @@
 <?php
 
+	// the media's corners: their own fields (media block), else the corners
+	// the block had before (blocks not saved since; the multicolumn's media)
+	$corner = function (string $name) use ($content): bool {
+		$own = $content->content()->get('mediaradius' . $name);
+		return $own->isNotEmpty() ? $own->toBool() : $content->content()->get('radius' . $name)->toBool();
+	};
 	$radiusParams = [
 		'radius'            => $content->mediaradius()->value(),
-		'radiusTopLeft'     => $content->radiustopleft()->toBool(),
-		'radiusTopRight'    => $content->radiustopright()->toBool(),
-		'radiusBottomLeft'  => $content->radiusbottomleft()->toBool(),
-		'radiusBottomRight' => $content->radiusbottomright()->toBool(),
+		'radiusTopLeft'     => $corner('topleft'),
+		'radiusTopRight'    => $corner('topright'),
+		'radiusBottomLeft'  => $corner('bottomleft'),
+		'radiusBottomRight' => $corner('bottomright'),
 	];
 
 	// Effects (the block's tab "Effects"; fields missing: none)
