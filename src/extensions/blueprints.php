@@ -15,6 +15,19 @@ $pwSortBlocks = function (array $types): array {
 	return $types;
 };
 
+// the blocks switched on in the Project Wizard whose blueprint exists: a block
+// whose plugin was removed (e.g. kirbyblock-contactform) is left out – one
+// missing blueprint would take the whole content tab with it
+$pwKnownBlocks = function (array $types): array {
+	return array_values(array_filter($types, function (string $type): bool {
+		try {
+			return \Kirby\Cms\Blueprint::find('blocks/' . $type) !== null;
+		} catch (\Throwable) {
+			return false;
+		}
+	}));
+};
+
 /**
  * A structure tab with the page types of other plugins (pwConfig::pageType()):
  * their pages listed, new ones offered only while they may be created
@@ -46,9 +59,9 @@ return [
 	'pages/home' => __DIR__ . '/../../blueprints/pages/home.yml',
 
 	/* -------------- Tabs --------------*/
-	'tabs/content' => function() use ($pwSortBlocks) {
+	'tabs/content' => function() use ($pwSortBlocks, $pwKnownBlocks) {
 		$data          = \Kirby\Data\Data::read(__DIR__ . '/../../blueprints/tabs/content.yml');
-		$allBlocks     = pwConfig::projectConfig('blocks');
+		$allBlocks     = $pwKnownBlocks(pwConfig::projectConfig('blocks'));
 		// (blocks of other plugins with content of their own: "Dynamic")
 		$dynamic       = array_values(array_intersect(pwConfig::dynamicBlocks(), $allBlocks));
 		$staticBlocks  = $pwSortBlocks(array_values(array_filter($allBlocks, fn($b) => str_starts_with($b, 'pw') && !in_array($b, $dynamic, true))));
@@ -92,9 +105,9 @@ return [
 	'tabs/files/video-player' => __DIR__ . '/../../blueprints/tabs/files/video-player.yml',
 	'tabs/home' => __DIR__ . '/../../blueprints/tabs/home.yml',
 	'tabs/project' => __DIR__ . '/../../blueprints/tabs/project.yml',
-	'tabs/shared' => function() use ($pwSortBlocks) {
+	'tabs/shared' => function() use ($pwSortBlocks, $pwKnownBlocks) {
 		$data          = \Kirby\Data\Data::read(__DIR__ . '/../../blueprints/tabs/shared.yml');
-		$allBlocks     = pwConfig::projectConfig('blocks');
+		$allBlocks     = $pwKnownBlocks(pwConfig::projectConfig('blocks'));
 		$staticBlocks  = $pwSortBlocks(array_values(array_filter($allBlocks, fn($b) => str_starts_with($b, 'pw'))));
 		$projectBlocks = array_values(array_filter($allBlocks, fn($b) => !str_starts_with($b, 'pw')));
 
