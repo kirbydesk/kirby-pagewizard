@@ -122,7 +122,10 @@ if ($file):
 	echo '</div>';
 	e(!empty($describedby), '<p id="'.$describedbyId.'" hidden>'.$describedby.'</p>');
 	// (the caller may leave it to the lightbox, e.g. the gallery)
-	e(empty($noCaption) && $file->imageCaption()->isNotEmpty(), '<figcaption data-field="caption">'.esc($file->imageCaption()->value()).'</figcaption>');
+	// (only built when there is one: an image without a caption has none)
+	if (empty($noCaption) && $file->imageCaption()->isNotEmpty()):
+		echo '<figcaption data-field="caption">' . esc((string) $file->imageCaption()->value()) . '</figcaption>';
+	endif;
 	echo '</figure>';
 	echo '</div>';
 

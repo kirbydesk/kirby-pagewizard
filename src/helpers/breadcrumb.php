@@ -174,7 +174,7 @@ class pwBreadcrumb
 				$out .= '<li data-ellipsis aria-hidden="true"><span>…</span></li>';
 			}
 			$out .= '<li' . ($middle ? ' data-middle' : '') . '>';
-			$title = esc($p->title()->value());
+			$title = esc((string) $p->title()->value());
 			if ($item['current']) {
 				$out .= '<span aria-current="page">' . $title . '</span>';
 			} elseif ($item['home'] && $settings['home'] === 'icon') {
