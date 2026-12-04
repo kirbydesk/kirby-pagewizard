@@ -78,8 +78,10 @@ header.mobile {
 	div.language  {
 		@apply bg-(--nav-mobile-language-bgcolor) text-(--nav-mobile-language-textcolor) fill-(--nav-mobile-language-textcolor);
 
+		/* (a size of its own, as in the desktop navigation: without one the
+		   svg takes all the room it gets and squeezes the select) */
 		svg.globe {
-			@apply mr-2 fill-(--nav-mobile-language-textcolor);
+			@apply mr-2 w-5 h-5 shrink-0 fill-(--nav-mobile-language-textcolor);
 		}
 	}
 
