@@ -1,0 +1,7 @@
+---
+title: pw.file.download
+options:
+  changeTemplate: false
+accept:
+  extension: pdf
+  mime: application/pdf

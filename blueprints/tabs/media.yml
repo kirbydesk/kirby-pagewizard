@@ -1,0 +1,15 @@
+---
+label: pw.tab.media
+icon: file-document
+columns:
+  - width: 1/1
+    sections:
+      # PDFs of the website – e.g. for links in the footer (link field, type "file": the files of the site)
+      downloads:
+        label: pw.section.files
+        type: files
+        template: pwDownload
+        layout: list
+        info: '{{ file.niceSize }}'
+        empty: pw.section.files.empty
+        help: pw.section.files.help

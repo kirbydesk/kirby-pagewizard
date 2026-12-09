@@ -104,6 +104,7 @@ return [
 	'tabs/files/video-accessibility' => __DIR__ . '/../../blueprints/tabs/files/video-accessibility.yml',
 	'tabs/files/video-player' => __DIR__ . '/../../blueprints/tabs/files/video-player.yml',
 	'tabs/home' => __DIR__ . '/../../blueprints/tabs/home.yml',
+	'tabs/media' => __DIR__ . '/../../blueprints/tabs/media.yml',
 	'tabs/project' => __DIR__ . '/../../blueprints/tabs/project.yml',
 	'tabs/shared' => function() use ($pwSortBlocks, $pwKnownBlocks) {
 		$data          = \Kirby\Data\Data::read(__DIR__ . '/../../blueprints/tabs/shared.yml');
@@ -300,6 +301,7 @@ return [
 
 	/* -------------- Files --------------*/
 	'files/pwBackgroundimage' => __DIR__ . '/../../blueprints/files/backgroundimage.yml',
+	'files/pwDownload' => __DIR__ . '/../../blueprints/files/download.yml',
 	'files/pwImage' => __DIR__ . '/../../blueprints/files/image.yml',
 	'files/pwPoster' => __DIR__ . '/../../blueprints/files/poster.yml',
 	'files/pwVideo' => __DIR__ . '/../../blueprints/files/video.yml',

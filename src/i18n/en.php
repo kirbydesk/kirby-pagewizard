@@ -9,6 +9,7 @@
 	'pw.page.home' => 'Home',
 
 	'pw.file.audiodescription' => 'Audio description',
+	'pw.file.download' => 'PDF',
 	'pw.file.caption' => 'Caption',
 	'pw.file.image' => 'Image',
 	'pw.file.backgroundimage' => 'Background image',
@@ -28,6 +29,7 @@
 	'pw.tab.player' => 'Player settings',
 	'pw.tab.project' => 'Project settings',
 	'pw.tab.properties' => 'Properties',
+	'pw.tab.media' => 'Media',
 	'pw.tab.scripts' => 'Scripts',
 	'pw.tab.settings' => 'Settings',
 	'pw.tab.sharedblocks' => 'Shared blocks',
@@ -38,6 +40,9 @@
 
 	'pw.status.locked' => 'Locked',
 
+	'pw.section.files' => 'Files',
+	'pw.section.files.empty' => 'No files yet',
+	'pw.section.files.help' => 'You can link files uploaded here, e.g. in the footer.',
 	'pw.section.draft' => 'Drafts',
 	'pw.section.listed' => 'Listed pages',
 	'pw.section.unlisted' => 'Unlisted pages',
