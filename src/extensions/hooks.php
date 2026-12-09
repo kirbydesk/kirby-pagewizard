@@ -1,6 +1,6 @@
 <?php return [
 
-	/* -------------- Soft hyphens, Reload on Save --------------*/
+	/* -------------- Soft hyphens, Permalinks, Reload on Save --------------*/
 	'page.render:after' => function (string $contentType, string $html): string {
 		if ($contentType !== 'html') return $html;
 
@@ -26,6 +26,28 @@
 					: str_replace(['[-]', '&amp;shy;'], '&shy;', $part);
 			}
 			$html = implode('', $parts);
+		}
+
+		// permalinks (writer links to files and pages: "/@/file/…"): the real
+		// address – Kirby resolves "/@/…" only from its UUID cache, which is
+		// empty on a new server (e.g. Production after going live), so the
+		// link would end in an error page. Looked up in the content, like
+		// Kirby's permalinksToUrls(); unknown ones stay as they are
+		if (str_contains($html, '/@/')) {
+			$urls = [];
+			$html = preg_replace_callback('~\b(href|src)=(["\'])/@/(page|file)/([a-z0-9]+)\2~i', function (array $m) use (&$urls): string {
+				$uuid = $m[3] . '://' . $m[4];
+				$urls[$uuid] ??= (function () use ($uuid) {
+					try {
+						// Kirby 6: Uuid::from() for a string – Kirby 5: Uuid::for()
+						$found = method_exists(\Kirby\Uuid\Uuid::class, 'from') ? \Kirby\Uuid\Uuid::from($uuid) : \Kirby\Uuid\Uuid::for($uuid);
+						return $found?->model()?->url();
+					} catch (\Throwable) {
+						return null;
+					}
+				})();
+				return $urls[$uuid] !== null ? $m[1] . '=' . $m[2] . htmlspecialchars($urls[$uuid], ENT_QUOTES) . $m[2] : $m[0];
+			}, $html);
 		}
 
 		if (option('kirbydesk.pagewizard.reloadOnSave') !== true) return $html;
