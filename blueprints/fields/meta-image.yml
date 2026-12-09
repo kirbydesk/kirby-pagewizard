@@ -5,6 +5,8 @@ layout: cards
 size: small
 multiple: false
 query: page.images
+# uploaded here: an image like everywhere else (its meta fields, WebP) – without it the file got no template
+uploads: pwImage
 image:
   cover: true
   ratio: 1200/630
