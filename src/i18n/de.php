@@ -9,6 +9,7 @@
 	'pw.page.home' => 'Startseite',
 
 	'pw.file.audiodescription' => 'Audiodeskription',
+	'pw.file.download' => 'PDF',
 	'pw.file.caption' => 'Untertitel für Hörgeschädigte',
 	'pw.file.image' => 'Bild',
 	'pw.file.backgroundimage' => 'Hintergrundbild',
@@ -28,6 +29,7 @@
 	'pw.tab.player' => 'Player-Einstellungen',
 	'pw.tab.project' => 'Projekteinstellungen',
 	'pw.tab.properties' => 'Eigenschaften',
+	'pw.tab.media' => 'Medien',
 	'pw.tab.scripts' => 'Skripte',
 	'pw.tab.settings' => 'Einstellungen',
 	'pw.tab.sharedblocks' => 'Geteilte Blöcke',
@@ -39,6 +41,9 @@
 	'pw.status.locked' => 'Gesperrt',
 
 	'pw.section.draft' => 'Entwürfe',
+	'pw.section.files' => 'Dateien',
+	'pw.section.files.empty' => 'Noch keine Dateien',
+	'pw.section.files.help' => 'Hier hochgeladene Dateien kannst du z. B. im Footer verlinken.',
 	'pw.section.listed' => 'Gelistete Seiten',
 	'pw.section.unlisted' => 'Ungelistete Seiten',
 

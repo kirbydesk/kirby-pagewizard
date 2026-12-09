@@ -7,4 +7,5 @@ tabs:
   site: tabs/site
   project: tabs/project
   shared: tabs/shared
+  media: tabs/media
   scripts: tabs/scripts
